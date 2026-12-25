@@ -117,7 +117,7 @@ function score(value) {
  * Shared live basketball scoring-rate model. Rolling rates require observed
  * score snapshots spanning each requested window; no interpolation or invented events.
  */
-const roundPpm = value => Number.isFinite(value) ? Math.roundPpm(value * 100) / 100 : null;
+const roundPpm = value => Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
 
 export function buildTeamPpmIntelligence({ homeScore, awayScore, elapsedMinutes, remainingMinutes = null, snapshots = [] } = {}) {
   const isNum = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
