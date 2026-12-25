@@ -1,4 +1,4 @@
-import { buildGameRateLadder } from './player-rate.js';
+import { buildGameRateLadder } from './game-rate-ladder.js';
 (() => {
   const $ = id => document.getElementById(id);
   if (!$('over-under')) return;
