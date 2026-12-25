@@ -26,6 +26,7 @@ Keep the existing RAW NUMBERS calculation baseline, provider provenance, durable
 ### Phase 2 — Wire live intelligence and comeback radar (in progress)
 
 - Added shared per-team full-game PPM, rolling 2/3/5-minute PPM (only where snapshot spacing supports it), combined PPM, PPM differential, observed scoreless intervals, and deficit-closure rate.
+- Added throttled 30-second live score snapshots between five-minute checkpoints so short rolling windows can become measurable from observed game-clock movement.
 - Live detail now displays both teams' rolling PPM and a comeback-rate scenario without inventing win probabilities.
 - Live Intelligence can launch the existing streaming AI Analyst with a structured evidence packet covering score, clock, PPM, rolling windows, deficit closure, scoring drought, total projection, unknowns, and counter-signals.
 - Historical score snapshots are passed with separate home/away scores so team-level rates can be measured.
