@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liveIntelligence, elapsedRegulationMinutes, basketballCheckpoint, evaluateForecasts, normalizeExperimentalFeatures } from '../src/gameday/calculations.js';
+import { liveIntelligence, elapsedRegulationMinutes, basketballCheckpoint, evaluateForecasts, normalizeExperimentalFeatures, pointsPerMinute, evaluateOverUnder } from '../src/gameday/calculations.js';
 import { getGameDay, gameDayStatus, matchForecastProjection } from '../src/gameday/service.js';
 import { dateOnlyInTimeZone } from '../src/providers/cfbd.js';
 
@@ -29,6 +29,34 @@ test('forecast projection maps provider team IDs even when team names are aliase
   const game = { homeTeam: { id: '101', name: 'Home Alias' }, awayTeam: { id: '202', name: 'Road Alias' } };
   const calculation = { teams: { A: { id: '202', name: 'Different Road Name' }, B: { id: '101', name: 'Different Home Name' } }, windows: { season: { projection: { A: 91, B: 84 } } } };
   assert.deepEqual(matchForecastProjection(game, calculation), { homeScore: 84, awayScore: 91 });
+});
+
+
+test('team points-per-minute uses each team score divided by elapsed regulation minutes', () => {
+  assert.equal(pointsPerMinute(30, 10), 3);
+  assert.equal(pointsPerMinute(25, 10), 2.5);
+  assert.equal(pointsPerMinute(55, 10), 5.5);
+  assert.equal(pointsPerMinute(0, 10), 0);
+  assert.equal(pointsPerMinute(30, 0), null);
+  assert.equal(pointsPerMinute(null, 10), null);
+  assert.equal(pointsPerMinute(30, null), null);
+});
+
+test('Over/Under calculation uses the same separate team PPM formula', () => {
+  const result = evaluateOverUnder({ homeScore: 30, awayScore: 25, elapsedMinutes: 10, regulationMinutes: 40, line: 220, status: 'live' });
+  assert.equal(result.homePPM, 3);
+  assert.equal(result.awayPPM, 2.5);
+  assert.equal(result.currentPPM, 5.5);
+});
+
+test('live intelligence exposes separate home, away and combined team scoring rates', () => {
+  const result = liveIntelligence({ game: game(), pregame: { homeScore: 75, awayScore: 70 } });
+  assert.deepEqual(result.teamPointsPerMinute, { home: 3, away: 2.5, combined: 5.5 });
+});
+
+test('team points-per-minute is suppressed during overtime', () => {
+  const result = liveIntelligence({ game: game({ period: 3, clockSeconds: 240, homeTeam: { score: 80 }, awayTeam: { score: 80 } }), pregame: null });
+  assert.deepEqual(result.teamPointsPerMinute, { home: null, away: null, combined: null });
 });
 
 test('basketball live pace uses regulation minutes, actual score and separate required remaining pace', () => {
