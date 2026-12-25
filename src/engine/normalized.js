@@ -1,0 +1,46 @@
+import {SPORTS} from './config.js';
+import {PAIRED} from './metrics.js';
+export const NORMALIZED_VERSION='nod-1.1.0';
+const num=x=>typeof x==='number'&&Number.isFinite(x);
+const round=x=>num(x)?Math.round(x*1e6)/1e6:null;
+const requireThat=(x,m)=>{if(!x)throw Error(m);};
+const date=x=>typeof x==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite(Date.parse(x));
+function provenance(p,cutoff){requireThat(p&&typeof p.url==='string'&&/^https?:\/\//.test(p.url)&&date(p.availableAt)&&Date.parse(p.availableAt)<=cutoff,'Pregame source availability required');}
+// Fixed, uncalibrated reproduction of the initial championship experiment.
+const primary={football:['points','passYards','rushYards'],basketball:['pointsPer100','twoPointPct','threePointPct']};
+// Pace/possession, special teams and non-equivalent denominators require separate models.
+const comparable=Object.fromEntries(Object.entries(PAIRED).map(([sport,metrics])=>[sport,metrics.map(m=>m.key)]));
+// Midrank percentile, equal values stay in the same tier; null means not computed.
+export function stars(value,distribution){if(!num(value)||!Array.isArray(distribution)||distribution.length<10)return null;requireThat(distribution.every(num),'Invalid reference distribution');const p=(distribution.filter(x=>x<value).length+.5*distribution.filter(x=>x===value).length)/distribution.length;return {percentile:round(100*p),stars:Math.min(5,.5+Math.floor(p*10)*.5),n:distribution.length};}
+// One raw observation per eligible team in the same league/window; rank 1 is best.
+export function unitRating(value,distribution,direction=1){
+ if(!num(value)||!Array.isArray(distribution)||distribution.length<10)return null;
+ requireThat([1,-1].includes(direction)&&distribution.every(x=>num(x)&&x>=0),'Invalid unit reference distribution');
+ const oriented=distribution.map(x=>x*direction),v=value*direction;
+ return {...stars(v,oriented),rank:1+oriented.filter(x=>x>v).length};
+}
+export function normalizeRow({key,offA,defA,offB,defB,mean,direction=1,reference,offenseDistribution,defenseDistribution}){
+ requireThat([1,-1].includes(direction),'Invalid metric direction');
+ for(const x of [offA,defA,offB,defB])requireThat(x==null||(num(x)&&x>=0),'Invalid metric value');
+ const rawA=num(offA)&&num(defB)?offA-defB:null,rawB=num(offB)&&num(defA)?offB-defA:null;
+ const producer=x=>num(x)&&num(mean)&&mean>0?100+direction*100*(x-mean)/mean:null;
+ const enforcer=x=>num(x)&&num(mean)&&mean>0?100-direction*100*(x-mean)/mean:null;
+ const pA=producer(offA),eB=enforcer(defB),pB=producer(offB),eA=enforcer(defA);
+ const gap=(a,b)=>num(a)&&num(b)?a-b:null;
+ const nodA=gap(pA,eB),nodB=gap(pB,eA),relative=gap(nodA,nodB);
+ return {key,mean:mean??null,direction,values:{offA:offA??null,defA:defA??null,offB:offB??null,defB:defB??null},unitRatings:{A:{offense:unitRating(offA,offenseDistribution,direction),defense:unitRating(defA,defenseDistribution,-direction)},B:{offense:unitRating(offB,offenseDistribution,direction),defense:unitRating(defB,defenseDistribution,-direction)}},raw:{A:round(rawA),B:round(rawB)},A:{producer:round(pA),opposingEnforcer:round(eB),nod:round(nodA),rating:stars(nodA,reference)},B:{producer:round(pB),opposingEnforcer:round(eA),nod:round(nodB),rating:stars(nodB,reference)},relative:round(relative),advantage:!num(relative)?null:relative>1e-9?'A':relative< -1e-9?'B':'tie'};
+}
+export function classify(meta={},cutoff){const tags=[];if(meta.postseason!=null){requireThat(typeof meta.postseason==='boolean','Invalid postseason flag');provenance(meta.source,cutoff);if(meta.postseason)tags.push('postseason');}if(meta.rankA!=null||meta.rankB!=null){provenance(meta.rankSource,cutoff);requireThat(typeof meta.rankingSystem==='string'&&meta.rankingSystem.trim(),'Ranking system required');requireThat([meta.rankA,meta.rankB].every(x=>Number.isInteger(x)&&x>0),'Both ranks required');const [a,b]=[meta.rankA,meta.rankB].sort((a,b)=>a-b);if(a===1&&b===2)tags.push('no1_vs_no2');for(const n of [5,10,25])if(b<=n)tags.push(`top${n}_vs_top${n}`);}if(meta.strengthA!=null||meta.strengthB!=null){provenance(meta.strengthSource,cutoff);requireThat([meta.strengthA,meta.strengthB].every(num)&&typeof meta.strengthSystem==='string'&&meta.strengthSystem.trim()&&num(meta.closeThreshold)&&meta.closeThreshold>0,'Comparable strength ratings and predeclared threshold required');if(Math.abs(meta.strengthA-meta.strengthB)<=meta.closeThreshold)tags.push('close_strength');}return tags.length?tags:['unclassified'];}
+export function normalizedStudy(input){
+ const {sport,asOf,startsAt,league,seasonId,gameId,teamA,teamB,baseline,metrics,meta={}}=input;
+ requireThat(SPORTS[sport]&&typeof league==='string'&&league.trim()&&typeof seasonId==='string'&&gameId&&teamA?.id&&teamB?.id&&teamA.id!==teamB.id,'Sport, league, season, game and distinct teams required');
+ requireThat(date(asOf)&&date(startsAt)&&Date.parse(asOf)<Date.parse(startsAt),'Pregame cutoff required');const cutoff=Date.parse(asOf);
+ requireThat(baseline?.league===league&&baseline?.sport===sport&&baseline?.window===input.window,'Reference league, sport and metric window must match');provenance(baseline.source,cutoff);provenance(input.source,cutoff);
+ requireThat(typeof input.window==='string'&&input.window.trim()&&baseline.referenceSeason,'Window and reference season required');
+ requireThat(metrics&&typeof metrics==='object'&&!Array.isArray(metrics),'Metric object required');
+ const rows=Object.entries(metrics).map(([key,m])=>{requireThat(comparable[sport].includes(key),`Unsupported opposing metric: ${key}`);const ref=baseline.metrics?.[key];if(ref){requireThat(num(ref.mean)&&ref.mean>0,`Invalid league mean for ${key}`);if(ref.nodDistribution)provenance(ref.distributionSource,cutoff);if(ref.offenseDistribution)provenance(ref.offenseDistributionSource,cutoff);if(ref.defenseDistribution)provenance(ref.defenseDistributionSource,cutoff);}return normalizeRow({key,offA:m.offA,defA:m.defA,offB:m.offB,defB:m.defB,mean:ref?.mean,direction:PAIRED[sport].find(v=>v.key===key).direction,reference:ref?.nodDistribution,offenseDistribution:ref?.offenseDistribution,defenseDistribution:ref?.defenseDistribution});});
+ const required=primary[sport],chosen=required.map(k=>rows.find(r=>r.key===k)),complete=chosen.every(r=>num(r?.relative));const index=complete?round(chosen.reduce((s,r)=>s+r.relative,0)/required.length):null;
+ return {version:NORMALIZED_VERSION,gameId,league,seasonId,sport,asOf,startsAt,teamA,teamB,window:input.window,baseline,source:input.source,meta,cohorts:classify(meta,cutoff),rows,synthesis:{required,weights:Object.fromEntries(required.map(k=>[k,1/required.length])),index,assessment:index===null?'insufficient_data':Math.abs(index)<1e-6?'no_clear_edge':index>0?'A':'B',coverage:chosen.filter(r=>num(r?.relative)).length/required.length,method:'Equal-weight normalized two-way differential; no duplicate total yards; experimental, no calibrated margin or probability'},warnings:['Mean normalization does not adjust for opponent strength, tempo or injuries.', 'The two-way relative index is algebraically a difference of net team production rates; it is not an independent interaction model.','Individual unit ratings require one pregame raw value per eligible league team for each offense and defense metric; otherwise null.','Ratings need a pregame reference distribution of directional NODs in the same league and window; otherwise null.','Baseline and input source availability are caller assertions; verify archival provenance before historical evaluation.']};
+}
+function summarize(rows){const valid=rows.filter(r=>['A','B'].includes(r.prediction.synthesis.assessment));const correct=valid.filter(r=>r.prediction.synthesis.assessment===r.winner).length;return {games:rows.length,calls:valid.length,abstentions:rows.length-valid.length,correct,accuracy:valid.length?correct/valid.length:null};}
+export function normalizedBacktest(cases){requireThat(Array.isArray(cases),'Cases array required');const seen=new Set();const pairs=cases.map(({input,actual})=>{const p=normalizedStudy(input);requireThat(!seen.has(p.gameId),'Duplicate game');seen.add(p.gameId);requireThat(actual?.gameId===p.gameId&&actual.teamAId===p.teamA.id&&actual.teamBId===p.teamB.id&&actual.status==='final'&&[actual.A,actual.B].every(x=>Number.isInteger(x)&&x>=0)&&date(actual.endedAt)&&Date.parse(actual.endedAt)>Date.parse(p.startsAt),'Invalid final result');requireThat(actual.source&&date(actual.source.availableAt)&&Date.parse(actual.source.availableAt)>=Date.parse(actual.endedAt),'Final source cannot predate final');provenance(actual.source,Infinity);return {prediction:p,actual,winner:actual.A>actual.B?'A':actual.A<actual.B?'B':'tie'};});const cohorts={};for(const key of new Set(pairs.flatMap(p=>p.prediction.cohorts)))cohorts[key]=summarize(pairs.filter(p=>p.prediction.cohorts.includes(key)));const seasons={};for(const key of new Set(pairs.map(p=>`${p.prediction.league}/${p.prediction.seasonId}`)))seasons[key]=summarize(pairs.filter(p=>`${p.prediction.league}/${p.prediction.seasonId}`===key));return {mode:'historical_replay_not_live_lock',version:NORMALIZED_VERSION,overall:summarize(pairs),cohorts,seasons,pairs,note:'Cohorts overlap; do not sum them. No weight fitting or claimed predictive margin. Evaluate held-out seasons separately.'};}

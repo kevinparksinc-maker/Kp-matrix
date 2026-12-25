@@ -1,0 +1,500 @@
+{
+  "sport": "basketball",
+  "gameId": "synthetic-basketball",
+  "seasonId": "2026-demo",
+  "asOf": "2026-11-20T00:00:00Z",
+  "startsAt": "2026-11-21T00:00:00Z",
+  "venue": "A",
+  "teamA": {
+    "id": "A",
+    "name": "Example Alpha",
+    "games": [
+      {
+        "id": "A-0",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-01T18:00:00Z",
+        "endedAt": "2026-11-01T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 82,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 66,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      },
+      {
+        "id": "A-1",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-02T18:00:00Z",
+        "endedAt": "2026-11-02T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 83,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 67,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      },
+      {
+        "id": "A-2",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-03T18:00:00Z",
+        "endedAt": "2026-11-03T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 84,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 68,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      },
+      {
+        "id": "A-3",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-04T18:00:00Z",
+        "endedAt": "2026-11-04T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 85,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 69,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      },
+      {
+        "id": "A-4",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-05T18:00:00Z",
+        "endedAt": "2026-11-05T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 86,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 70,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      },
+      {
+        "id": "A-5",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-06T18:00:00Z",
+        "endedAt": "2026-11-06T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 87,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 71,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      },
+      {
+        "id": "A-6",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-07T18:00:00Z",
+        "endedAt": "2026-11-07T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 88,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 72,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      },
+      {
+        "id": "A-7",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-08T18:00:00Z",
+        "endedAt": "2026-11-08T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 89,
+          "twoPointPct": 55,
+          "threePointPct": 38,
+          "turnovers": 10,
+          "rebounds": 38,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        },
+        "against": {
+          "points": 73,
+          "twoPointPct": 44,
+          "threePointPct": 30,
+          "turnovers": 15,
+          "rebounds": 30,
+          "offensiveRebounds": 7,
+          "pointsPer100": 95
+        }
+      }
+    ]
+  },
+  "teamB": {
+    "id": "B",
+    "name": "Example Beta",
+    "games": [
+      {
+        "id": "B-0",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-01T18:00:00Z",
+        "endedAt": "2026-11-01T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 65,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 80,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      },
+      {
+        "id": "B-1",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-02T18:00:00Z",
+        "endedAt": "2026-11-02T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 66,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 81,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      },
+      {
+        "id": "B-2",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-03T18:00:00Z",
+        "endedAt": "2026-11-03T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 67,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 82,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      },
+      {
+        "id": "B-3",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-04T18:00:00Z",
+        "endedAt": "2026-11-04T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 68,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 83,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      },
+      {
+        "id": "B-4",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-05T18:00:00Z",
+        "endedAt": "2026-11-05T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 69,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 84,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      },
+      {
+        "id": "B-5",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-06T18:00:00Z",
+        "endedAt": "2026-11-06T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 70,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 85,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      },
+      {
+        "id": "B-6",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-07T18:00:00Z",
+        "endedAt": "2026-11-07T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 71,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 86,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      },
+      {
+        "id": "B-7",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-08T18:00:00Z",
+        "endedAt": "2026-11-08T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 72,
+          "twoPointPct": 45,
+          "threePointPct": 31,
+          "turnovers": 15,
+          "rebounds": 31,
+          "offensiveRebounds": 8,
+          "pointsPer100": 95
+        },
+        "against": {
+          "points": 87,
+          "twoPointPct": 56,
+          "threePointPct": 39,
+          "turnovers": 10,
+          "rebounds": 40,
+          "offensiveRebounds": 12,
+          "pointsPer100": 115
+        }
+      }
+    ]
+  }
+}

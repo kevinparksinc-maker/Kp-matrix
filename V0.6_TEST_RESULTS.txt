@@ -1,0 +1,440 @@
+TAP version 13
+# Subtest: projected stat subtracts half of the offensive-defensive differential
+ok 1 - projected stat subtracts half of the offensive-defensive differential
+  ---
+  duration_ms: 0.564552
+  type: 'test'
+  ...
+# Subtest: manual matchup returns score, winner, margin, total, and category advantages
+ok 2 - manual matchup returns score, winner, margin, total, and category advantages
+  ---
+  duration_ms: 0.903524
+  type: 'test'
+  ...
+# Subtest: CFBD/CBBD status never exposes key values and reports missing credentials clearly
+ok 3 - CFBD/CBBD status never exposes key values and reports missing credentials clearly
+  ---
+  duration_ms: 1.108363
+  type: 'test'
+  ...
+# Subtest: football and basketball use their separate official service origins and season conventions
+ok 4 - football and basketball use their separate official service origins and season conventions
+  ---
+  duration_ms: 0.138058
+  type: 'test'
+  ...
+# Subtest: current season is four digits and follows sport season conventions
+ok 5 - current season is four digits and follows sport season conventions
+  ---
+  duration_ms: 0.192791
+  type: 'test'
+  ...
+# Subtest: unsupported sport and malformed team game requests reject before network access
+ok 6 - unsupported sport and malformed team game requests reject before network access
+  ---
+  duration_ms: 1.031927
+  type: 'test'
+  ...
+# Subtest: basketball opponent points normalize from nested provider stats and finals are included
+ok 7 - basketball opponent points normalize from nested provider stats and finals are included
+  ---
+  duration_ms: 1.56349
+  type: 'test'
+  ...
+# Subtest: tempo rank uses unique current D-I population and reports missing coverage
+ok 8 - tempo rank uses unique current D-I population and reports missing coverage
+  ---
+  duration_ms: 1.003705
+  type: 'test'
+  ...
+# Subtest: football: strong team, swap symmetry, name independence
+ok 9 - football: strong team, swap symmetry, name independence
+  ---
+  duration_ms: 7.473557
+  type: 'test'
+  ...
+# Subtest: basketball: strong team, swap symmetry, name independence
+ok 10 - basketball: strong team, swap symmetry, name independence
+  ---
+  duration_ms: 1.787196
+  type: 'test'
+  ...
+# Subtest: NOD formula, no false zero for missing metric
+ok 11 - NOD formula, no false zero for missing metric
+  ---
+  duration_ms: 1.122935
+  type: 'test'
+  ...
+# Subtest: future data and duplicates rejected
+ok 12 - future data and duplicates rejected
+  ---
+  duration_ms: 0.77497
+  type: 'test'
+  ...
+# Subtest: small sample abstains; missing personnel is not zero
+ok 13 - small sample abstains; missing personnel is not zero
+  ---
+  duration_ms: 0.956533
+  type: 'test'
+  ...
+# Subtest: ledger immutable through API, notes separate, settlement verified, reload
+ok 14 - ledger immutable through API, notes separate, settlement verified, reload
+  ---
+  duration_ms: 6.774622
+  type: 'test'
+  ...
+# Subtest: historical replay reports errors separately
+ok 15 - historical replay reports errors separately
+  ---
+  duration_ms: 0.990575
+  type: 'test'
+  ...
+# Subtest: post-start lock rejected
+ok 16 - post-start lock rejected
+  ---
+  duration_ms: 0.372042
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'mysql2' imported from /mnt/data/raw_v06/src/gameday/store.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: test/gameday.test.js
+not ok 4 - test/gameday.test.js
+  ---
+  duration_ms: 42.464326
+  type: 'test'
+  location: '/mnt/data/raw_v06/test/gameday.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: football comparison computes real-data scoring baselines for season, last five and last three
+ok 18 - football comparison computes real-data scoring baselines for season, last five and last three
+  ---
+  duration_ms: 3.742317
+  type: 'test'
+  ...
+# Subtest: missing points remain excluded from averages and are exposed in metric coverage
+ok 19 - missing points remain excluded from averages and are exposed in metric coverage
+  ---
+  duration_ms: 0.638463
+  type: 'test'
+  ...
+# Subtest: basketball uses provider points, opponent points and pace-normalized points when available
+ok 20 - basketball uses provider points, opponent points and pace-normalized points when available
+  ---
+  duration_ms: 2.580874
+  type: 'test'
+  ...
+# Subtest: Baylor vs Alabama reproduces the required 50/50 score, margin and total example
+ok 21 - Baylor vs Alabama reproduces the required 50/50 score, margin and total example
+  ---
+  duration_ms: 0.922462
+  type: 'test'
+  ...
+# Subtest: lower-is-better turnover projections award the edge to the team with fewer projected turnovers
+ok 22 - lower-is-better turnover projections award the edge to the team with fewer projected turnovers
+  ---
+  duration_ms: 0.821409
+  type: 'test'
+  ...
+# Subtest: points baseline abstains with fewer than three observations for a required side
+ok 23 - points baseline abstains with fewer than three observations for a required side
+  ---
+  duration_ms: 0.871745
+  type: 'test'
+  ...
+# Subtest: games against opponents outside the top 200 are excluded and categories are returned
+ok 24 - games against opponents outside the top 200 are excluded and categories are returned
+  ---
+  duration_ms: 1.348735
+  type: 'test'
+  ...
+# Subtest: equal relative production and resistance gives zero NOD despite raw gap
+ok 25 - equal relative production and resistance gives zero NOD despite raw gap
+  ---
+  duration_ms: 1.104877
+  type: 'test'
+  ...
+# Subtest: prior conversation championship arithmetic, not independent historical validation
+ok 26 - prior conversation championship arithmetic, not independent historical validation
+  ---
+  duration_ms: 0.297248
+  type: 'test'
+  ...
+# Subtest: normalized strength stable under name change and antisymmetric on swap
+ok 27 - normalized strength stable under name change and antisymmetric on swap
+  ---
+  duration_ms: 1.410919
+  type: 'test'
+  ...
+# Subtest: missing mean abstains, no star fabrication
+ok 28 - missing mean abstains, no star fabrication
+  ---
+  duration_ms: 0.303909
+  type: 'test'
+  ...
+# Subtest: half star percentile uses reference, ties same and bounds
+ok 29 - half star percentile uses reference, ties same and bounds
+  ---
+  duration_ms: 0.346232
+  type: 'test'
+  ...
+# Subtest: future or mismatched league reference rejected
+ok 30 - future or mismatched league reference rejected
+  ---
+  duration_ms: 0.523981
+  type: 'test'
+  ...
+# Subtest: lower-is-better metric has correct orientation
+ok 31 - lower-is-better metric has correct orientation
+  ---
+  duration_ms: 0.203688
+  type: 'test'
+  ...
+# Subtest: elite cohort backtest count and actual-result validation
+ok 32 - elite cohort backtest count and actual-result validation
+  ---
+  duration_ms: 0.833057
+  type: 'test'
+  ...
+# Subtest: individual unit ranks and half-stars orient offense and defense separately
+ok 33 - individual unit ranks and half-stars orient offense and defense separately
+  ---
+  duration_ms: 1.112018
+  type: 'test'
+  ...
+# Subtest: unit stars do not alter NOD, ties and missing references handled
+ok 34 - unit stars do not alter NOD, ties and missing references handled
+  ---
+  duration_ms: 0.426954
+  type: 'test'
+  ...
+# Subtest: unit distribution requires pregame source
+ok 35 - unit distribution requires pregame source
+  ---
+  duration_ms: 0.27203
+  type: 'test'
+  ...
+# Subtest: automatically derives league means, directional differences, independent stars, windows
+ok 36 - automatically derives league means, directional differences, independent stars, windows
+  ---
+  duration_ms: 12.080619
+  type: 'test'
+  ...
+# Subtest: rate uses summed attempts, not unweighted average
+ok 37 - rate uses summed attempts, not unweighted average
+  ---
+  duration_ms: 4.929959
+  type: 'test'
+  ...
+# Subtest: no fabricated means or ratings when any eligible team is missing statistic
+ok 38 - no fabricated means or ratings when any eligible team is missing statistic
+  ---
+  duration_ms: 8.673718
+  type: 'test'
+  ...
+# Subtest: rejects incomplete roster and future data
+ok 39 - rejects incomplete roster and future data
+  ---
+  duration_ms: 0.830514
+  type: 'test'
+  ...
+# Subtest: both sports, name invariance and swap reversal
+ok 40 - both sports, name invariance and swap reversal
+  ---
+  duration_ms: 30.374854
+  type: 'test'
+  ...
+# Subtest: normalized population prediction is locked and cannot be overridden by notes
+ok 41 - normalized population prediction is locked and cannot be overridden by notes
+  ---
+  duration_ms: 20.196776
+  type: 'test'
+  ...
+# Subtest: research refuses to nominate a model on tiny discovery samples
+ok 42 - research refuses to nominate a model on tiny discovery samples
+  ---
+  duration_ms: 4.842157
+  type: 'test'
+  ...
+# Subtest: provider status is explicit when no key is configured and exposes no credential
+ok 43 - provider status is explicit when no key is configured and exposes no credential
+  ---
+  duration_ms: 1.16635
+  type: 'test'
+  ...
+# Subtest: SportsDataIO leagues remain distinct at adapter boundary
+ok 44 - SportsDataIO leagues remain distinct at adapter boundary
+  ---
+  duration_ms: 0.120542
+  type: 'test'
+  ...
+# Subtest: team and game endpoints reject unsupported scopes before network access
+ok 45 - team and game endpoints reject unsupported scopes before network access
+  ---
+  duration_ms: 1.551461
+  type: 'test'
+  ...
+# Subtest: missing values never become zero; actual zero remains valid
+ok 46 - missing values never become zero; actual zero remains valid
+  ---
+  duration_ms: 1.03414
+  type: 'test'
+  ...
+# Subtest: basketball score reconciles scoring and possession identities
+ok 47 - basketball score reconciles scoring and possession identities
+  ---
+  duration_ms: 1.967969
+  type: 'test'
+  ...
+# Subtest: pace, turnover, shooting resistance and offensive rebounds change the score without changing points midpoint
+ok 48 - pace, turnover, shooting resistance and offensive rebounds change the score without changing points midpoint
+  ---
+  duration_ms: 1460.023277
+  type: 'test'
+  ...
+# Subtest: empirical profiles enumerate reproducible joint scenarios and abstain on sparse data
+ok 49 - empirical profiles enumerate reproducible joint scenarios and abstain on sparse data
+  ---
+  duration_ms: 1.318861
+  type: 'test'
+  ...
+# Subtest: rank bounds, completion, window metadata and archived availability enforced
+ok 50 - rank bounds, completion, window metadata and archived availability enforced
+  ---
+  duration_ms: 221.918596
+  type: 'test'
+  ...
+# Subtest: comparable selector does not pad with distant weak teams
+ok 51 - comparable selector does not pad with distant weak teams
+  ---
+  duration_ms: 0.366944
+  type: 'test'
+  ...
+# Subtest: play-by-play validates final and reports scoring run and halves
+ok 52 - play-by-play validates final and reports scoring run and halves
+  ---
+  duration_ms: 0.4768
+  type: 'test'
+  ...
+# Subtest: replay compares models on identical eligible archived cases and excludes target game
+ok 53 - replay compares models on identical eligible archived cases and excludes target game
+  ---
+  duration_ms: 446.517126
+  type: 'test'
+  ...
+# Subtest: live provider access is denied without explicit license authorization
+ok 54 - live provider access is denied without explicit license authorization
+  ---
+  duration_ms: 1.61756
+  type: 'test'
+  ...
+# Subtest: live scoreboard never calls provider or returns simulated scores without authorization
+ok 55 - live scoreboard never calls provider or returns simulated scores without authorization
+  ---
+  duration_ms: 1.065327
+  type: 'test'
+  ...
+# Subtest: simultaneous licensed scoreboard refreshes share one server-side in-flight request
+ok 56 - simultaneous licensed scoreboard refreshes share one server-side in-flight request
+  ---
+  duration_ms: 39.656389
+  type: 'test'
+  ...
+# Subtest: normalizes a scheduled game with provider source, names and nullable scores
+ok 57 - normalizes a scheduled game with provider source, names and nullable scores
+  ---
+  duration_ms: 0.532613
+  type: 'test'
+  ...
+# Subtest: normalizes live period, clock and score without inventing values
+ok 58 - normalizes live period, clock and score without inventing values
+  ---
+  duration_ms: 0.487405
+  type: 'test'
+  ...
+# Subtest: normalizes halftime state and descriptive text without treating the game as final
+ok 59 - normalizes halftime state and descriptive text without treating the game as final
+  ---
+  duration_ms: 0.516109
+  type: 'test'
+  ...
+# Subtest: unknown or postponed statuses are not misclassified as final/upcoming
+ok 60 - unknown or postponed statuses are not misclassified as final/upcoming
+  ---
+  duration_ms: 0.507225
+  type: 'test'
+  ...
+# Subtest: malformed provider IDs and dates are rejected
+ok 61 - malformed provider IDs and dates are rejected
+  ---
+  duration_ms: 0.514006
+  type: 'test'
+  ...
+# Subtest: true Monte Carlo is reproducible, integer scored, and accounts for every trial
+ok 62 - true Monte Carlo is reproducible, integer scored, and accounts for every trial
+  ---
+  duration_ms: 175.994698
+  type: 'test'
+  ...
+# Subtest: possession outcomes obey turnover, two-point and three-point limits
+ok 63 - possession outcomes obey turnover, two-point and three-point limits
+  ---
+  duration_ms: 0.303708
+  type: 'test'
+  ...
+# Subtest: shooting changes outcomes, and shared game pairs and insufficient profiles are handled
+ok 64 - shooting changes outcomes, and shared game pairs and insufficient profiles are handled
+  ---
+  duration_ms: 242.512001
+  type: 'test'
+  ...
+# Subtest: matchup integrates independent simulations per research window and filters weak opponents
+ok 65 - matchup integrates independent simulations per research window and filters weak opponents
+  ---
+  duration_ms: 621.57434
+  type: 'test'
+  ...
+# Subtest: sparse midpoint shown separately without changing original abstention gate
+ok 66 - sparse midpoint shown separately without changing original abstention gate
+  ---
+  duration_ms: 1.198338
+  type: 'test'
+  ...
+# Subtest: AI gets all calculated evidence, not raw timeline text, and rejects nonexistent evidence IDs
+ok 67 - AI gets all calculated evidence, not raw timeline text, and rejects nonexistent evidence IDs
+  ---
+  duration_ms: 294.0897
+  type: 'test'
+  ...
+# Subtest: AI provider request uses server key, strict JSON response and no fabricated fallback
+ok 68 - AI provider request uses server key, strict JSON response and no fabricated fallback
+  ---
+  duration_ms: 319.610469
+  type: 'test'
+  ...
+1..68
+# tests 68
+# suites 0
+# pass 67
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2382.409881

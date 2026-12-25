@@ -1,0 +1,6 @@
+{
+  "name": "Raw Numbers",
+  "description": "Sports intelligence web app with matchup calculator, transparent Monte Carlo Simulation Lab, Game Day Center, and Gemini AI reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

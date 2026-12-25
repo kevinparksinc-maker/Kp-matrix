@@ -1,0 +1,170 @@
+
+> raw-numbers-core@0.4.0 test
+> node --test
+
+TAP version 13
+# Subtest: football: strong team, swap symmetry, name independence
+ok 1 - football: strong team, swap symmetry, name independence
+  ---
+  duration_ms: 6.879037
+  type: 'test'
+  ...
+# Subtest: basketball: strong team, swap symmetry, name independence
+ok 2 - basketball: strong team, swap symmetry, name independence
+  ---
+  duration_ms: 1.971871
+  type: 'test'
+  ...
+# Subtest: NOD formula, no false zero for missing metric
+ok 3 - NOD formula, no false zero for missing metric
+  ---
+  duration_ms: 1.051699
+  type: 'test'
+  ...
+# Subtest: future data and duplicates rejected
+ok 4 - future data and duplicates rejected
+  ---
+  duration_ms: 0.730096
+  type: 'test'
+  ...
+# Subtest: small sample abstains; missing personnel is not zero
+ok 5 - small sample abstains; missing personnel is not zero
+  ---
+  duration_ms: 1.010276
+  type: 'test'
+  ...
+# Subtest: ledger immutable through API, notes separate, settlement verified, reload
+ok 6 - ledger immutable through API, notes separate, settlement verified, reload
+  ---
+  duration_ms: 7.448252
+  type: 'test'
+  ...
+# Subtest: historical replay reports errors separately
+ok 7 - historical replay reports errors separately
+  ---
+  duration_ms: 0.974673
+  type: 'test'
+  ...
+# Subtest: post-start lock rejected
+ok 8 - post-start lock rejected
+  ---
+  duration_ms: 0.848233
+  type: 'test'
+  ...
+# Subtest: equal relative production and resistance gives zero NOD despite raw gap
+ok 9 - equal relative production and resistance gives zero NOD despite raw gap
+  ---
+  duration_ms: 1.18579
+  type: 'test'
+  ...
+# Subtest: prior conversation championship arithmetic, not independent historical validation
+ok 10 - prior conversation championship arithmetic, not independent historical validation
+  ---
+  duration_ms: 0.29939
+  type: 'test'
+  ...
+# Subtest: normalized strength stable under name change and antisymmetric on swap
+ok 11 - normalized strength stable under name change and antisymmetric on swap
+  ---
+  duration_ms: 1.255465
+  type: 'test'
+  ...
+# Subtest: missing mean abstains, no star fabrication
+ok 12 - missing mean abstains, no star fabrication
+  ---
+  duration_ms: 0.215103
+  type: 'test'
+  ...
+# Subtest: half star percentile uses reference, ties same and bounds
+ok 13 - half star percentile uses reference, ties same and bounds
+  ---
+  duration_ms: 0.238307
+  type: 'test'
+  ...
+# Subtest: future or mismatched league reference rejected
+ok 14 - future or mismatched league reference rejected
+  ---
+  duration_ms: 0.417977
+  type: 'test'
+  ...
+# Subtest: lower-is-better metric has correct orientation
+ok 15 - lower-is-better metric has correct orientation
+  ---
+  duration_ms: 0.169855
+  type: 'test'
+  ...
+# Subtest: elite cohort backtest count and actual-result validation
+ok 16 - elite cohort backtest count and actual-result validation
+  ---
+  duration_ms: 0.837888
+  type: 'test'
+  ...
+# Subtest: individual unit ranks and half-stars orient offense and defense separately
+ok 17 - individual unit ranks and half-stars orient offense and defense separately
+  ---
+  duration_ms: 1.503607
+  type: 'test'
+  ...
+# Subtest: unit stars do not alter NOD, ties and missing references handled
+ok 18 - unit stars do not alter NOD, ties and missing references handled
+  ---
+  duration_ms: 0.431638
+  type: 'test'
+  ...
+# Subtest: unit distribution requires pregame source
+ok 19 - unit distribution requires pregame source
+  ---
+  duration_ms: 0.360141
+  type: 'test'
+  ...
+# Subtest: automatically derives league means, directional differences, independent stars, windows
+ok 20 - automatically derives league means, directional differences, independent stars, windows
+  ---
+  duration_ms: 9.104819
+  type: 'test'
+  ...
+# Subtest: rate uses summed attempts, not unweighted average
+ok 21 - rate uses summed attempts, not unweighted average
+  ---
+  duration_ms: 3.181906
+  type: 'test'
+  ...
+# Subtest: no fabricated means or ratings when any eligible team is missing statistic
+ok 22 - no fabricated means or ratings when any eligible team is missing statistic
+  ---
+  duration_ms: 5.059606
+  type: 'test'
+  ...
+# Subtest: rejects incomplete roster and future data
+ok 23 - rejects incomplete roster and future data
+  ---
+  duration_ms: 0.624207
+  type: 'test'
+  ...
+# Subtest: both sports, name invariance and swap reversal
+ok 24 - both sports, name invariance and swap reversal
+  ---
+  duration_ms: 13.000295
+  type: 'test'
+  ...
+# Subtest: normalized population prediction is locked and cannot be overridden by notes
+ok 25 - normalized population prediction is locked and cannot be overridden by notes
+  ---
+  duration_ms: 13.524072
+  type: 'test'
+  ...
+# Subtest: research refuses to nominate a model on tiny discovery samples
+ok 26 - research refuses to nominate a model on tiny discovery samples
+  ---
+  duration_ms: 3.548497
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.373916

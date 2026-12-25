@@ -1,0 +1,5879 @@
+{
+  "version": "population-nod-1.0.0",
+  "sport": "football",
+  "league": "FBS-demo",
+  "seasonId": "synthetic-2024",
+  "gameId": "synthetic-match",
+  "asOf": "2025-01-19T12:00:00Z",
+  "startsAt": "2025-01-20T00:00:00Z",
+  "teamA": {
+    "id": "T9",
+    "name": "Synthetic 9"
+  },
+  "teamB": {
+    "id": "T0",
+    "name": "Synthetic 0"
+  },
+  "populationSize": 10,
+  "populationSource": {
+    "url": "https://example.invalid/synthetic-population",
+    "availableAt": "2025-01-19T00:00:00Z"
+  },
+  "cohorts": [
+    "postseason",
+    "no1_vs_no2",
+    "top5_vs_top5",
+    "top10_vs_top10",
+    "top25_vs_top25"
+  ],
+  "windows": {
+    "season": {
+      "window": "season",
+      "gameCounts": {
+        "A": 6,
+        "B": 6
+      },
+      "gameIds": {
+        "A": [
+          "T9-5",
+          "T9-4",
+          "T9-3",
+          "T9-2",
+          "T9-1",
+          "T9-0"
+        ],
+        "B": [
+          "T0-5",
+          "T0-4",
+          "T0-3",
+          "T0-2",
+          "T0-1",
+          "T0-0"
+        ]
+      },
+      "baselineSummary": {
+        "points": {
+          "mean": 30.5,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "passYards": {
+          "mean": 224,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "rushYards": {
+          "mean": 127,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "passYpa": {
+          "mean": 4.92,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "rushYpa": {
+          "mean": 5,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "thirdDownPct": {
+          "mean": 34.285714,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "turnovers": {
+          "mean": 2,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        }
+      },
+      "coverage": {
+        "points": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "passYards": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "rushYards": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "totalYards": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "passYpa": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "rushYpa": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "yardsPerPlay": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "pointsPerDrive": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "thirdDownPct": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "fourthDownPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "redZonePct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "redZoneTdPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "sacksAllowed": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "turnovers": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "secondHalfPoints": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "completionPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "interceptionPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "explosivePlayPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        }
+      },
+      "rows": [
+        {
+          "key": "points",
+          "mean": 30.5,
+          "direction": 1,
+          "values": {
+            "offA": 40.5,
+            "defA": 20.5,
+            "offB": 22.5,
+            "defB": 38.5
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 2,
+            "B": 2
+          },
+          "A": {
+            "producer": 132.786885,
+            "opposingEnforcer": 73.770492,
+            "nod": 59.016393,
+            "rating": {
+              "percentile": 98.888889,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 73.770492,
+            "opposingEnforcer": 132.786885,
+            "nod": -59.016393,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 118.032787,
+          "advantage": "A",
+          "unit": "points/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 40.5,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 20.5,
+                "n": 6,
+                "games": 6
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 22.5,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 38.5,
+                "n": 6,
+                "games": 6
+              }
+            }
+          }
+        },
+        {
+          "key": "passYards",
+          "mean": 224,
+          "direction": 1,
+          "values": {
+            "offA": 278,
+            "defA": 170,
+            "offB": 170,
+            "defB": 278
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 124.107143,
+            "opposingEnforcer": 75.892857,
+            "nod": 48.214286,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 75.892857,
+            "opposingEnforcer": 124.107143,
+            "nod": -48.214286,
+            "rating": {
+              "percentile": 0,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 96.428571,
+          "advantage": "A",
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 278,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 170,
+                "n": 6,
+                "games": 6
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 170,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 278,
+                "n": 6,
+                "games": 6
+              }
+            }
+          }
+        },
+        {
+          "key": "rushYards",
+          "mean": 127,
+          "direction": 1,
+          "values": {
+            "offA": 154,
+            "defA": 100,
+            "offB": 100,
+            "defB": 154
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 121.259843,
+            "opposingEnforcer": 78.740157,
+            "nod": 42.519685,
+            "rating": {
+              "percentile": 98.888889,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 78.740157,
+            "opposingEnforcer": 121.259843,
+            "nod": -42.519685,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 85.03937,
+          "advantage": "A",
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 154,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 100,
+                "n": 6,
+                "games": 6
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 100,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 154,
+                "n": 6,
+                "games": 6
+              }
+            }
+          }
+        },
+        {
+          "key": "totalYards",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              }
+            }
+          }
+        },
+        {
+          "key": "passYpa",
+          "mean": 4.920000000000001,
+          "direction": 1,
+          "values": {
+            "offA": 5.64,
+            "defA": 4.2,
+            "offB": 4.2,
+            "defB": 5.64
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 114.634146,
+            "opposingEnforcer": 85.365854,
+            "nod": 29.268293,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 85.365854,
+            "opposingEnforcer": 114.634146,
+            "nod": -29.268293,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 58.536585,
+          "advantage": "A",
+          "unit": "yards/attempt",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 5.64,
+                "n": 6,
+                "games": 6,
+                "numerator": 423,
+                "denominator": 75
+              },
+              "defense": {
+                "value": 4.2,
+                "n": 6,
+                "games": 6,
+                "numerator": 315,
+                "denominator": 75
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 4.2,
+                "n": 6,
+                "games": 6,
+                "numerator": 315,
+                "denominator": 75
+              },
+              "defense": {
+                "value": 5.64,
+                "n": 6,
+                "games": 6,
+                "numerator": 423,
+                "denominator": 75
+              }
+            }
+          }
+        },
+        {
+          "key": "rushYpa",
+          "mean": 4.999999999999999,
+          "direction": 1,
+          "values": {
+            "offA": 4.9,
+            "defA": 5.1,
+            "offB": 4,
+            "defB": 6
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": -1.1,
+            "B": -1.1
+          },
+          "A": {
+            "producer": 98,
+            "opposingEnforcer": 80,
+            "nod": 18,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 80,
+            "opposingEnforcer": 98,
+            "nod": -18,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 36,
+          "advantage": "A",
+          "unit": "yards/carry",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 4.9,
+                "n": 6,
+                "games": 6,
+                "numerator": 588,
+                "denominator": 120
+              },
+              "defense": {
+                "value": 5.1,
+                "n": 6,
+                "games": 6,
+                "numerator": 612,
+                "denominator": 120
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 4,
+                "n": 6,
+                "games": 6,
+                "numerator": 480,
+                "denominator": 120
+              },
+              "defense": {
+                "value": 6,
+                "n": 6,
+                "games": 6,
+                "numerator": 720,
+                "denominator": 120
+              }
+            }
+          }
+        },
+        {
+          "key": "yardsPerPlay",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "yards/play",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "pointsPerDrive",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "points/drive",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "thirdDownPct",
+          "mean": 34.285714285714285,
+          "direction": 1,
+          "values": {
+            "offA": 31.428571428571427,
+            "defA": 37.142857142857146,
+            "offB": 31.428571428571427,
+            "defB": 37.142857142857146
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              }
+            }
+          },
+          "raw": {
+            "A": -5.714286,
+            "B": -5.714286
+          },
+          "A": {
+            "producer": 91.666667,
+            "opposingEnforcer": 91.666667,
+            "nod": 0,
+            "rating": {
+              "percentile": 50,
+              "stars": 3,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 91.666667,
+            "opposingEnforcer": 91.666667,
+            "nod": 0,
+            "rating": {
+              "percentile": 50,
+              "stars": 3,
+              "n": 90
+            }
+          },
+          "relative": 0,
+          "advantage": "tie",
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 31.428571428571427,
+                "n": 6,
+                "games": 6,
+                "numerator": 33,
+                "denominator": 105
+              },
+              "defense": {
+                "value": 37.142857142857146,
+                "n": 6,
+                "games": 6,
+                "numerator": 39,
+                "denominator": 105
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 31.428571428571427,
+                "n": 6,
+                "games": 6,
+                "numerator": 33,
+                "denominator": 105
+              },
+              "defense": {
+                "value": 37.142857142857146,
+                "n": 6,
+                "games": 6,
+                "numerator": 39,
+                "denominator": 105
+              }
+            }
+          }
+        },
+        {
+          "key": "fourthDownPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "redZonePct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "redZoneTdPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "sacksAllowed",
+          "mean": null,
+          "direction": -1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "sacks/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              }
+            }
+          }
+        },
+        {
+          "key": "turnovers",
+          "mean": 2,
+          "direction": -1,
+          "values": {
+            "offA": 1.2,
+            "defA": 2.8000000000000003,
+            "offB": 3,
+            "defB": 1
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0.2,
+            "B": 0.2
+          },
+          "A": {
+            "producer": 140,
+            "opposingEnforcer": 50,
+            "nod": 90,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 50,
+            "opposingEnforcer": 140,
+            "nod": -90,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 180,
+          "advantage": "A",
+          "unit": "turnovers/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 1.2,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 2.8000000000000003,
+                "n": 6,
+                "games": 6
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 3,
+                "n": 6,
+                "games": 6
+              },
+              "defense": {
+                "value": 1,
+                "n": 6,
+                "games": 6
+              }
+            }
+          }
+        },
+        {
+          "key": "secondHalfPoints",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "points/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6
+              }
+            }
+          }
+        },
+        {
+          "key": "completionPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "interceptionPct",
+          "mean": null,
+          "direction": -1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "explosivePlayPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 6,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        }
+      ],
+      "controlRows": [
+        {
+          "key": "possessionMinutes",
+          "unit": "minutes/game",
+          "A": {
+            "value": 34,
+            "rating": {
+              "percentile": 95,
+              "stars": 5,
+              "n": 10,
+              "rank": 1
+            }
+          },
+          "B": {
+            "value": 25,
+            "rating": {
+              "percentile": 5,
+              "stars": 0.5,
+              "n": 10,
+              "rank": 10
+            }
+          },
+          "mean": 29.5,
+          "rawDifference": 9,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "fieldGoalPct",
+          "unit": "%",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "netPuntYards",
+          "unit": "yards/punt",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "returnYardsPerAttempt",
+          "unit": "yards/return",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        }
+      ],
+      "synthesis": {
+        "required": [
+          "points",
+          "passYards",
+          "rushYards"
+        ],
+        "weights": {
+          "points": 0.3333333333333333,
+          "passYards": 0.3333333333333333,
+          "rushYards": 0.3333333333333333
+        },
+        "index": 99.833576,
+        "assessment": "A",
+        "coverage": 1,
+        "method": "Equal-weight normalized two-way differential; no duplicate total yards; experimental, no calibrated margin or probability",
+        "components": {
+          "producer": 49.916788,
+          "enforcer": 49.916788
+        }
+      },
+      "projection": {
+        "A": 39.5,
+        "B": 21.5,
+        "margin": 18,
+        "total": 61,
+        "method": "Uncalibrated arithmetic average of team scoring and opponent scoring allowed; independent of NOD."
+      },
+      "cohorts": [
+        "postseason",
+        "no1_vs_no2",
+        "top5_vs_top5",
+        "top10_vs_top10",
+        "top25_vs_top25"
+      ]
+    },
+    "last5": {
+      "window": "last5",
+      "gameCounts": {
+        "A": 5,
+        "B": 5
+      },
+      "gameIds": {
+        "A": [
+          "T9-5",
+          "T9-4",
+          "T9-3",
+          "T9-2",
+          "T9-1"
+        ],
+        "B": [
+          "T0-5",
+          "T0-4",
+          "T0-3",
+          "T0-2",
+          "T0-1"
+        ]
+      },
+      "baselineSummary": {
+        "points": {
+          "mean": 31,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "passYards": {
+          "mean": 224,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "rushYards": {
+          "mean": 127,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "passYpa": {
+          "mean": 4.769231,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "rushYpa": {
+          "mean": 5,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "thirdDownPct": {
+          "mean": 33.333333,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "turnovers": {
+          "mean": 2,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        }
+      },
+      "coverage": {
+        "points": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "passYards": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "rushYards": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "totalYards": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "passYpa": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "rushYpa": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "yardsPerPlay": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "pointsPerDrive": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "thirdDownPct": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "fourthDownPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "redZonePct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "redZoneTdPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "sacksAllowed": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "turnovers": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "secondHalfPoints": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "completionPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "interceptionPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "explosivePlayPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        }
+      },
+      "rows": [
+        {
+          "key": "points",
+          "mean": 31,
+          "direction": 1,
+          "values": {
+            "offA": 41,
+            "defA": 21,
+            "offB": 23,
+            "defB": 39
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 2,
+            "B": 2
+          },
+          "A": {
+            "producer": 132.258065,
+            "opposingEnforcer": 74.193548,
+            "nod": 58.064516,
+            "rating": {
+              "percentile": 99.444444,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 74.193548,
+            "opposingEnforcer": 132.258065,
+            "nod": -58.064516,
+            "rating": {
+              "percentile": 0.555556,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 116.129032,
+          "advantage": "A",
+          "unit": "points/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 41,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 21,
+                "n": 5,
+                "games": 5
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 23,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 39,
+                "n": 5,
+                "games": 5
+              }
+            }
+          }
+        },
+        {
+          "key": "passYards",
+          "mean": 224,
+          "direction": 1,
+          "values": {
+            "offA": 278,
+            "defA": 170,
+            "offB": 170,
+            "defB": 278
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 124.107143,
+            "opposingEnforcer": 75.892857,
+            "nod": 48.214286,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 75.892857,
+            "opposingEnforcer": 124.107143,
+            "nod": -48.214286,
+            "rating": {
+              "percentile": 0,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 96.428571,
+          "advantage": "A",
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 278,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 170,
+                "n": 5,
+                "games": 5
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 170,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 278,
+                "n": 5,
+                "games": 5
+              }
+            }
+          }
+        },
+        {
+          "key": "rushYards",
+          "mean": 127,
+          "direction": 1,
+          "values": {
+            "offA": 154,
+            "defA": 100,
+            "offB": 100,
+            "defB": 154
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 121.259843,
+            "opposingEnforcer": 78.740157,
+            "nod": 42.519685,
+            "rating": {
+              "percentile": 98.888889,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 78.740157,
+            "opposingEnforcer": 121.259843,
+            "nod": -42.519685,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 85.03937,
+          "advantage": "A",
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 154,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 100,
+                "n": 5,
+                "games": 5
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 100,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 154,
+                "n": 5,
+                "games": 5
+              }
+            }
+          }
+        },
+        {
+          "key": "totalYards",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              }
+            }
+          }
+        },
+        {
+          "key": "passYpa",
+          "mean": 4.769230769230768,
+          "direction": 1,
+          "values": {
+            "offA": 5.461538461538462,
+            "defA": 4.076923076923077,
+            "offB": 4.076923076923077,
+            "defB": 5.461538461538462
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 114.516129,
+            "opposingEnforcer": 85.483871,
+            "nod": 29.032258,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 85.483871,
+            "opposingEnforcer": 114.516129,
+            "nod": -29.032258,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 58.064516,
+          "advantage": "A",
+          "unit": "yards/attempt",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 5.461538461538462,
+                "n": 5,
+                "games": 5,
+                "numerator": 355,
+                "denominator": 65
+              },
+              "defense": {
+                "value": 4.076923076923077,
+                "n": 5,
+                "games": 5,
+                "numerator": 265,
+                "denominator": 65
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 4.076923076923077,
+                "n": 5,
+                "games": 5,
+                "numerator": 265,
+                "denominator": 65
+              },
+              "defense": {
+                "value": 5.461538461538462,
+                "n": 5,
+                "games": 5,
+                "numerator": 355,
+                "denominator": 65
+              }
+            }
+          }
+        },
+        {
+          "key": "rushYpa",
+          "mean": 4.999999999999999,
+          "direction": 1,
+          "values": {
+            "offA": 4.9,
+            "defA": 5.1,
+            "offB": 4,
+            "defB": 6
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": -1.1,
+            "B": -1.1
+          },
+          "A": {
+            "producer": 98,
+            "opposingEnforcer": 80,
+            "nod": 18,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 80,
+            "opposingEnforcer": 98,
+            "nod": -18,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 36,
+          "advantage": "A",
+          "unit": "yards/carry",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 4.9,
+                "n": 5,
+                "games": 5,
+                "numerator": 490,
+                "denominator": 100
+              },
+              "defense": {
+                "value": 5.1,
+                "n": 5,
+                "games": 5,
+                "numerator": 510,
+                "denominator": 100
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 4,
+                "n": 5,
+                "games": 5,
+                "numerator": 400,
+                "denominator": 100
+              },
+              "defense": {
+                "value": 6,
+                "n": 5,
+                "games": 5,
+                "numerator": 600,
+                "denominator": 100
+              }
+            }
+          }
+        },
+        {
+          "key": "yardsPerPlay",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "yards/play",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "pointsPerDrive",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "points/drive",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "thirdDownPct",
+          "mean": 33.33333333333333,
+          "direction": 1,
+          "values": {
+            "offA": 33.33333333333333,
+            "defA": 33.33333333333333,
+            "offB": 33.33333333333333,
+            "defB": 33.33333333333333
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 100,
+            "opposingEnforcer": 100,
+            "nod": 0,
+            "rating": {
+              "percentile": 50,
+              "stars": 3,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 100,
+            "opposingEnforcer": 100,
+            "nod": 0,
+            "rating": {
+              "percentile": 50,
+              "stars": 3,
+              "n": 90
+            }
+          },
+          "relative": 0,
+          "advantage": "tie",
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 33.33333333333333,
+                "n": 5,
+                "games": 5,
+                "numerator": 30,
+                "denominator": 90
+              },
+              "defense": {
+                "value": 33.33333333333333,
+                "n": 5,
+                "games": 5,
+                "numerator": 30,
+                "denominator": 90
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 33.33333333333333,
+                "n": 5,
+                "games": 5,
+                "numerator": 30,
+                "denominator": 90
+              },
+              "defense": {
+                "value": 33.33333333333333,
+                "n": 5,
+                "games": 5,
+                "numerator": 30,
+                "denominator": 90
+              }
+            }
+          }
+        },
+        {
+          "key": "fourthDownPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "redZonePct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "redZoneTdPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "sacksAllowed",
+          "mean": null,
+          "direction": -1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "sacks/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              }
+            }
+          }
+        },
+        {
+          "key": "turnovers",
+          "mean": 2,
+          "direction": -1,
+          "values": {
+            "offA": 1.2,
+            "defA": 2.8,
+            "offB": 3,
+            "defB": 1
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0.2,
+            "B": 0.2
+          },
+          "A": {
+            "producer": 140,
+            "opposingEnforcer": 50,
+            "nod": 90,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 50,
+            "opposingEnforcer": 140,
+            "nod": -90,
+            "rating": {
+              "percentile": 0,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 180,
+          "advantage": "A",
+          "unit": "turnovers/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 1.2,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 2.8,
+                "n": 5,
+                "games": 5
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 3,
+                "n": 5,
+                "games": 5
+              },
+              "defense": {
+                "value": 1,
+                "n": 5,
+                "games": 5
+              }
+            }
+          }
+        },
+        {
+          "key": "secondHalfPoints",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "points/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5
+              }
+            }
+          }
+        },
+        {
+          "key": "completionPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "interceptionPct",
+          "mean": null,
+          "direction": -1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "explosivePlayPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 5,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        }
+      ],
+      "controlRows": [
+        {
+          "key": "possessionMinutes",
+          "unit": "minutes/game",
+          "A": {
+            "value": 34,
+            "rating": {
+              "percentile": 95,
+              "stars": 5,
+              "n": 10,
+              "rank": 1
+            }
+          },
+          "B": {
+            "value": 25,
+            "rating": {
+              "percentile": 5,
+              "stars": 0.5,
+              "n": 10,
+              "rank": 10
+            }
+          },
+          "mean": 29.5,
+          "rawDifference": 9,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "fieldGoalPct",
+          "unit": "%",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "netPuntYards",
+          "unit": "yards/punt",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "returnYardsPerAttempt",
+          "unit": "yards/return",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        }
+      ],
+      "synthesis": {
+        "required": [
+          "points",
+          "passYards",
+          "rushYards"
+        ],
+        "weights": {
+          "points": 0.3333333333333333,
+          "passYards": 0.3333333333333333,
+          "rushYards": 0.3333333333333333
+        },
+        "index": 99.198991,
+        "assessment": "A",
+        "coverage": 1,
+        "method": "Equal-weight normalized two-way differential; no duplicate total yards; experimental, no calibrated margin or probability",
+        "components": {
+          "producer": 49.599496,
+          "enforcer": 49.599496
+        }
+      },
+      "projection": {
+        "A": 40,
+        "B": 22,
+        "margin": 18,
+        "total": 62,
+        "method": "Uncalibrated arithmetic average of team scoring and opponent scoring allowed; independent of NOD."
+      },
+      "cohorts": [
+        "postseason",
+        "no1_vs_no2",
+        "top5_vs_top5",
+        "top10_vs_top10",
+        "top25_vs_top25"
+      ]
+    },
+    "last3": {
+      "window": "last3",
+      "gameCounts": {
+        "A": 3,
+        "B": 3
+      },
+      "gameIds": {
+        "A": [
+          "T9-5",
+          "T9-4",
+          "T9-3"
+        ],
+        "B": [
+          "T0-5",
+          "T0-4",
+          "T0-3"
+        ]
+      },
+      "baselineSummary": {
+        "points": {
+          "mean": 32,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "passYards": {
+          "mean": 224,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "rushYards": {
+          "mean": 127,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "passYpa": {
+          "mean": 4.5,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "rushYpa": {
+          "mean": 5,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "thirdDownPct": {
+          "mean": 31.578947,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        },
+        "turnovers": {
+          "mean": 2,
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "directionalNodReferenceCount": 90
+        }
+      },
+      "coverage": {
+        "points": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "passYards": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "rushYards": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "totalYards": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "passYpa": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "rushYpa": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "yardsPerPlay": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "pointsPerDrive": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "thirdDownPct": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "fourthDownPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "redZonePct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "redZoneTdPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "sacksAllowed": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "turnovers": {
+          "offenseTeams": 10,
+          "defenseTeams": 10,
+          "eligibleTeams": 10,
+          "complete": true
+        },
+        "secondHalfPoints": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "completionPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "interceptionPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        },
+        "explosivePlayPct": {
+          "offenseTeams": 0,
+          "defenseTeams": 0,
+          "eligibleTeams": 10,
+          "complete": false
+        }
+      },
+      "rows": [
+        {
+          "key": "points",
+          "mean": 32,
+          "direction": 1,
+          "values": {
+            "offA": 42,
+            "defA": 22,
+            "offB": 24,
+            "defB": 40
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 2,
+            "B": 2
+          },
+          "A": {
+            "producer": 131.25,
+            "opposingEnforcer": 75,
+            "nod": 56.25,
+            "rating": {
+              "percentile": 99.444444,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 75,
+            "opposingEnforcer": 131.25,
+            "nod": -56.25,
+            "rating": {
+              "percentile": 0.555556,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 112.5,
+          "advantage": "A",
+          "unit": "points/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 42,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 22,
+                "n": 3,
+                "games": 3
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 24,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 40,
+                "n": 3,
+                "games": 3
+              }
+            }
+          }
+        },
+        {
+          "key": "passYards",
+          "mean": 224,
+          "direction": 1,
+          "values": {
+            "offA": 278,
+            "defA": 170,
+            "offB": 170,
+            "defB": 278
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 124.107143,
+            "opposingEnforcer": 75.892857,
+            "nod": 48.214286,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 75.892857,
+            "opposingEnforcer": 124.107143,
+            "nod": -48.214286,
+            "rating": {
+              "percentile": 0,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 96.428571,
+          "advantage": "A",
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 278,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 170,
+                "n": 3,
+                "games": 3
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 170,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 278,
+                "n": 3,
+                "games": 3
+              }
+            }
+          }
+        },
+        {
+          "key": "rushYards",
+          "mean": 127,
+          "direction": 1,
+          "values": {
+            "offA": 154,
+            "defA": 100,
+            "offB": 100,
+            "defB": 154
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 121.259843,
+            "opposingEnforcer": 78.740157,
+            "nod": 42.519685,
+            "rating": {
+              "percentile": 98.888889,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 78.740157,
+            "opposingEnforcer": 121.259843,
+            "nod": -42.519685,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 85.03937,
+          "advantage": "A",
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 154,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 100,
+                "n": 3,
+                "games": 3
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 100,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 154,
+                "n": 3,
+                "games": 3
+              }
+            }
+          }
+        },
+        {
+          "key": "totalYards",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "yards/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              }
+            }
+          }
+        },
+        {
+          "key": "passYpa",
+          "mean": 4.5,
+          "direction": 1,
+          "values": {
+            "offA": 5.142857142857143,
+            "defA": 3.857142857142857,
+            "offB": 3.857142857142857,
+            "defB": 5.142857142857143
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0,
+            "B": 0
+          },
+          "A": {
+            "producer": 114.285714,
+            "opposingEnforcer": 85.714286,
+            "nod": 28.571429,
+            "rating": {
+              "percentile": 98.888889,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 85.714286,
+            "opposingEnforcer": 114.285714,
+            "nod": -28.571429,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 57.142857,
+          "advantage": "A",
+          "unit": "yards/attempt",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 5.142857142857143,
+                "n": 3,
+                "games": 3,
+                "numerator": 216,
+                "denominator": 42
+              },
+              "defense": {
+                "value": 3.857142857142857,
+                "n": 3,
+                "games": 3,
+                "numerator": 162,
+                "denominator": 42
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 3.857142857142857,
+                "n": 3,
+                "games": 3,
+                "numerator": 162,
+                "denominator": 42
+              },
+              "defense": {
+                "value": 5.142857142857143,
+                "n": 3,
+                "games": 3,
+                "numerator": 216,
+                "denominator": 42
+              }
+            }
+          }
+        },
+        {
+          "key": "rushYpa",
+          "mean": 4.999999999999999,
+          "direction": 1,
+          "values": {
+            "offA": 4.9,
+            "defA": 5.1,
+            "offB": 4,
+            "defB": 6
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": -1.1,
+            "B": -1.1
+          },
+          "A": {
+            "producer": 98,
+            "opposingEnforcer": 80,
+            "nod": 18,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 80,
+            "opposingEnforcer": 98,
+            "nod": -18,
+            "rating": {
+              "percentile": 1.111111,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 36,
+          "advantage": "A",
+          "unit": "yards/carry",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 4.9,
+                "n": 3,
+                "games": 3,
+                "numerator": 294,
+                "denominator": 60
+              },
+              "defense": {
+                "value": 5.1,
+                "n": 3,
+                "games": 3,
+                "numerator": 306,
+                "denominator": 60
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 4,
+                "n": 3,
+                "games": 3,
+                "numerator": 240,
+                "denominator": 60
+              },
+              "defense": {
+                "value": 6,
+                "n": 3,
+                "games": 3,
+                "numerator": 360,
+                "denominator": 60
+              }
+            }
+          }
+        },
+        {
+          "key": "yardsPerPlay",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "yards/play",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "pointsPerDrive",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "points/drive",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "thirdDownPct",
+          "mean": 31.578947368421048,
+          "direction": 1,
+          "values": {
+            "offA": 36.84210526315789,
+            "defA": 26.31578947368421,
+            "offB": 36.84210526315789,
+            "defB": 26.31578947368421
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 50,
+                "stars": 3,
+                "n": 10,
+                "rank": 1
+              }
+            }
+          },
+          "raw": {
+            "A": 10.526316,
+            "B": 10.526316
+          },
+          "A": {
+            "producer": 116.666667,
+            "opposingEnforcer": 116.666667,
+            "nod": 0,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 116.666667,
+            "opposingEnforcer": 116.666667,
+            "nod": 0,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "relative": 0,
+          "advantage": "tie",
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 36.84210526315789,
+                "n": 3,
+                "games": 3,
+                "numerator": 21,
+                "denominator": 57
+              },
+              "defense": {
+                "value": 26.31578947368421,
+                "n": 3,
+                "games": 3,
+                "numerator": 15,
+                "denominator": 57
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 36.84210526315789,
+                "n": 3,
+                "games": 3,
+                "numerator": 21,
+                "denominator": 57
+              },
+              "defense": {
+                "value": 26.31578947368421,
+                "n": 3,
+                "games": 3,
+                "numerator": 15,
+                "denominator": 57
+              }
+            }
+          }
+        },
+        {
+          "key": "fourthDownPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "redZonePct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "redZoneTdPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "sacksAllowed",
+          "mean": null,
+          "direction": -1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "sacks/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              }
+            }
+          }
+        },
+        {
+          "key": "turnovers",
+          "mean": 2,
+          "direction": -1,
+          "values": {
+            "offA": 1.2,
+            "defA": 2.7999999999999994,
+            "offB": 3,
+            "defB": 1
+          },
+          "unitRatings": {
+            "A": {
+              "offense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              },
+              "defense": {
+                "percentile": 95,
+                "stars": 5,
+                "n": 10,
+                "rank": 1
+              }
+            },
+            "B": {
+              "offense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              },
+              "defense": {
+                "percentile": 5,
+                "stars": 0.5,
+                "n": 10,
+                "rank": 10
+              }
+            }
+          },
+          "raw": {
+            "A": 0.2,
+            "B": 0.2
+          },
+          "A": {
+            "producer": 140,
+            "opposingEnforcer": 50,
+            "nod": 90,
+            "rating": {
+              "percentile": 100,
+              "stars": 5,
+              "n": 90
+            }
+          },
+          "B": {
+            "producer": 50,
+            "opposingEnforcer": 140,
+            "nod": -90,
+            "rating": {
+              "percentile": 0,
+              "stars": 0.5,
+              "n": 90
+            }
+          },
+          "relative": 180,
+          "advantage": "A",
+          "unit": "turnovers/game",
+          "coverage": {
+            "offenseTeams": 10,
+            "defenseTeams": 10,
+            "eligibleTeams": 10,
+            "complete": true
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": 1.2,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 2.7999999999999994,
+                "n": 3,
+                "games": 3
+              }
+            },
+            "B": {
+              "offense": {
+                "value": 3,
+                "n": 3,
+                "games": 3
+              },
+              "defense": {
+                "value": 1,
+                "n": 3,
+                "games": 3
+              }
+            }
+          }
+        },
+        {
+          "key": "secondHalfPoints",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "points/game",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3
+              }
+            }
+          }
+        },
+        {
+          "key": "completionPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "interceptionPct",
+          "mean": null,
+          "direction": -1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "explosivePlayPct",
+          "mean": null,
+          "direction": 1,
+          "values": {
+            "offA": null,
+            "defA": null,
+            "offB": null,
+            "defB": null
+          },
+          "unitRatings": {
+            "A": {
+              "offense": null,
+              "defense": null
+            },
+            "B": {
+              "offense": null,
+              "defense": null
+            }
+          },
+          "raw": {
+            "A": null,
+            "B": null
+          },
+          "A": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "B": {
+            "producer": null,
+            "opposingEnforcer": null,
+            "nod": null,
+            "rating": null
+          },
+          "relative": null,
+          "advantage": null,
+          "unit": "%",
+          "coverage": {
+            "offenseTeams": 0,
+            "defenseTeams": 0,
+            "eligibleTeams": 10,
+            "complete": false
+          },
+          "samples": {
+            "A": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "B": {
+              "offense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              },
+              "defense": {
+                "value": null,
+                "n": 0,
+                "games": 3,
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          }
+        }
+      ],
+      "controlRows": [
+        {
+          "key": "possessionMinutes",
+          "unit": "minutes/game",
+          "A": {
+            "value": 34,
+            "rating": {
+              "percentile": 95,
+              "stars": 5,
+              "n": 10,
+              "rank": 1
+            }
+          },
+          "B": {
+            "value": 25,
+            "rating": {
+              "percentile": 5,
+              "stars": 0.5,
+              "n": 10,
+              "rank": 10
+            }
+          },
+          "mean": 29.5,
+          "rawDifference": 9,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "fieldGoalPct",
+          "unit": "%",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "netPuntYards",
+          "unit": "yards/punt",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        },
+        {
+          "key": "returnYardsPerAttempt",
+          "unit": "yards/return",
+          "A": {
+            "value": null,
+            "rating": null
+          },
+          "B": {
+            "value": null,
+            "rating": null
+          },
+          "mean": null,
+          "rawDifference": null,
+          "note": "Context, not a paired offensive/defensive force or fitted weight; higher is not universally better."
+        }
+      ],
+      "synthesis": {
+        "required": [
+          "points",
+          "passYards",
+          "rushYards"
+        ],
+        "weights": {
+          "points": 0.3333333333333333,
+          "passYards": 0.3333333333333333,
+          "rushYards": 0.3333333333333333
+        },
+        "index": 97.989314,
+        "assessment": "A",
+        "coverage": 1,
+        "method": "Equal-weight normalized two-way differential; no duplicate total yards; experimental, no calibrated margin or probability",
+        "components": {
+          "producer": 48.994657,
+          "enforcer": 48.994657
+        }
+      },
+      "projection": {
+        "A": 41,
+        "B": 23,
+        "margin": 18,
+        "total": 64,
+        "method": "Uncalibrated arithmetic average of team scoring and opponent scoring allowed; independent of NOD."
+      },
+      "cohorts": [
+        "postseason",
+        "no1_vs_no2",
+        "top5_vs_top5",
+        "top10_vs_top10",
+        "top25_vs_top25"
+      ]
+    }
+  },
+  "trend": [
+    {
+      "key": "points",
+      "A": {
+        "offenseChange": 1.5,
+        "allowanceChange": 1.5
+      },
+      "B": {
+        "offenseChange": 1.5,
+        "allowanceChange": 1.5
+      },
+      "relativeChange": -5.532787,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "passYards",
+      "A": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "B": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "relativeChange": 0,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "rushYards",
+      "A": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "B": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "relativeChange": 0,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "totalYards",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "passYpa",
+      "A": {
+        "offenseChange": -0.497143,
+        "allowanceChange": -0.342857
+      },
+      "B": {
+        "offenseChange": -0.342857,
+        "allowanceChange": -0.497143
+      },
+      "relativeChange": -1.393728,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "rushYpa",
+      "A": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "B": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "relativeChange": 0,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "yardsPerPlay",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "pointsPerDrive",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "thirdDownPct",
+      "A": {
+        "offenseChange": 5.413534,
+        "allowanceChange": -10.827068
+      },
+      "B": {
+        "offenseChange": 5.413534,
+        "allowanceChange": -10.827068
+      },
+      "relativeChange": 0,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "fourthDownPct",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "redZonePct",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "redZoneTdPct",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "sacksAllowed",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "turnovers",
+      "A": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "B": {
+        "offenseChange": 0,
+        "allowanceChange": 0
+      },
+      "relativeChange": 0,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "secondHalfPoints",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "completionPct",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "interceptionPct",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    },
+    {
+      "key": "explosivePlayPct",
+      "A": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "B": {
+        "offenseChange": null,
+        "allowanceChange": null
+      },
+      "relativeChange": null,
+      "note": "Last 3 minus season (overlapping windows); descriptive, not independent trend evidence."
+    }
+  ],
+  "assessment": "A",
+  "projection": {
+    "A": 39.5,
+    "B": 21.5,
+    "margin": 18,
+    "total": 61,
+    "method": "Uncalibrated arithmetic average of team scoring and opponent scoring allowed; independent of NOD."
+  },
+  "source": {
+    "url": "https://example.invalid/synthetic-population",
+    "availableAt": "2025-01-19T00:00:00Z"
+  },
+  "notes": [
+    "League mean = equal-weight average of eligible teams’ offense and allowance values for each window; requires full metric coverage, positive mean.",
+    "Raw gap = offense minus opposing allowance. NOD = oriented production index minus oriented opposing resistance index. Relative NOD = NOD A minus NOD B. Neither is a calibrated scoring margin.",
+    "Unit stars use midrank percentile within eligible league. Confrontation stars use all ordered distinct-team pairs of the same snapshot. Stars never enter arithmetic.",
+    "Rates aggregate numerators and denominators. Missing statistics remain null; no silent fallback.",
+    "Provider availability and completeness assertions require external verification. No live provider included."
+  ]
+}

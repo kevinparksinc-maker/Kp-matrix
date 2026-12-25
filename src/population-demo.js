@@ -1,0 +1,1 @@
+import {populationStudy} from './population.js';import {populationFixture} from './population-fixture.js';console.log(JSON.stringify(populationStudy(populationFixture(process.argv[2]||'football')),null,2));

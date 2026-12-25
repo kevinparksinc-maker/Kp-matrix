@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Sports intelligence web app with matchup calculator, transparent Monte Carlo Simulation Lab, Game Day Center, and Gemini AI reasoning.">
+  <meta property="og:title" content="Raw Numbers">
+  <meta property="og:description" content="Sports intelligence web app with matchup calculator, transparent Monte Carlo Simulation Lab, Game Day Center, and Gemini AI reasoning.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Raw Numbers — Matchup Calculator + Game Day Center</title>
+</head>
+<body>
+  <a class="skip-link" href="#pregame-analysis">Skip to analysis</a>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="kicker">RAW NUMBERS / SPORTS INTELLIGENCE</p>
+        <h1>Select two teams. Get the math. Follow the game.</h1>
+        <p class="lede">Raw Numbers retrieves current-season team statistics, calculates transparent matchups, and keeps live-game evidence separate from the original pregame forecast. No fabricated scores, stats, or outcomes.</p>
+      </div>
+      <div class="hero-actions">
+        <span class="status-chip">v0.8 · Relational Matrix + Durable Storage</span>
+        <div class="status-chip"><span class="status-dot"></span><span id="provider-status">Checking real-stat feed…</span></div>
+      </div>
+    </header>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a class="nav-ou-highlight" href="#over-under">Over/Under Hub</a>
+      <a href="#gameday">Game Day</a>
+      <a href="#pregame-analysis">Pregame Analysis</a>
+      <a href="#independent-matchup-intelligence">Independent AI</a>
+      <a href="#simulation-lab">Simulation Lab</a>
+      <a href="#live-intelligence">Live Intelligence</a>
+      <a href="#historical-validation">Historical Validation</a>
+      <a href="#formula-lab">Formula Lab</a>
+      <a class="nav-chat-highlight" href="#analyst-chat">AI Chat</a>
+    </nav>
+
+    <section id="over-under" class="card ou-hub-card" aria-labelledby="ou-hub-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">OVER / UNDER HUB · ALL LEAGUES</p>
+          <h2 id="ou-hub-title">Live Over/Under, points per minute, and pace calls</h2>
+          <p class="section-intro">One tab for NBA, College (Men’s &amp; Women’s), European (EuroLeague &amp; EuroCup), Korean (KBL), and Japan (B.League). Type any Over/Under line on any row—or use the instant calculator below—to see current PPM, required PPM, projected final, and the live <strong>OVER</strong> / <strong>UNDER</strong> call.</p>
+        </div>
+        <div class="mode-chip"><span class="mode-dot" id="ou-dot"></span><span id="ou-live-badge">7 LEAGUES</span></div>
+      </div>
+
+      <div class="ou-league-bar" role="group" aria-label="Over/Under league selector">
+        <button class="ou-league-chip active" type="button" data-ou-league="all" aria-pressed="true">All Leagues <span id="ou-cnt-all">0</span></button>
+        <button class="ou-league-chip" type="button" data-ou-league="nba" aria-pressed="false">NBA <span id="ou-cnt-nba">0</span></button>
+        <button class="ou-league-chip" type="button" data-ou-league="college" aria-pressed="false">College <span id="ou-cnt-college">0</span></button>
+        <button class="ou-league-chip" type="button" data-ou-league="europe" aria-pressed="false">European <span id="ou-cnt-europe">0</span></button>
+        <button class="ou-league-chip" type="button" data-ou-league="korea" aria-pressed="false">Korean (KBL) <span id="ou-cnt-korea">0</span></button>
+        <button class="ou-league-chip" type="button" data-ou-league="japan" aria-pressed="false">Japan (B.League) <span id="ou-cnt-japan">0</span></button>
+      </div>
+
+      <div class="ou-controls">
+        <label><span>Date</span><input id="ou-date" type="date"></label>
+        <label><span>Status</span><select id="ou-status-filter"><option value="all">All games</option><option value="live">Live now</option><option value="final">Final</option><option value="upcoming">Upcoming</option></select></label>
+        <label><span>Search team</span><input id="ou-search" type="search" placeholder="Filter by team or league…"></label>
+        <button id="ou-refresh" class="button" type="button">Refresh O/U board</button>
+      </div>
+
+      <div id="ou-feed-summary" class="provider-detail" aria-live="polite"><div class="item">Loading NBA, College, European, Korean (KBL), and Japan (B.League) feeds…</div></div>
+      <div id="ou-cross-sport-bar" class="rn-live-bridge" aria-live="polite" hidden></div>
+
+      <div id="ou-calc-panel" class="ou-calc-panel" aria-labelledby="ou-calc-heading">
+        <div class="ou-calc-head">
+          <div>
+            <p class="kicker" id="ou-calc-kicker">INSTANT OVER / UNDER CALCULATOR</p>
+            <h3 id="ou-calc-heading">Click any game row below — or plug in scores manually</h3>
+            <p id="ou-calc-meta" class="ou-calc-meta">Select any NBA, College, European, Korean (KBL), or Japan (B.League) game in the table to auto-fill its teams, score, clock, elapsed time, and Over/Under line.</p>
+          </div>
+          <div class="ou-head-right">
+            <div id="ou-calc-verdict" class="ou-verdict is-neutral">ENTER LINE</div>
+            <button id="ou-open-pregame" class="button secondary small" type="button" hidden>Load Pregame</button>
+            <button id="ou-ask-ai" class="button secondary small" type="button">Ask AI</button>
+            <button id="ou-calc-sync" class="button secondary small" type="button" hidden>Sync live</button>
+          </div>
+        </div>
+        <div class="ou-calc-grid">
+          <label><span>League / Rules</span><select id="ou-calc-league"><option value="48">NBA (48 min · 4×12m)</option><option value="40" selected>College / Euro / KBL / B.League (40 min)</option></select></label>
+          <label><span id="ou-calc-away-label">Away / Team A score</span><input id="ou-calc-away" type="number" min="0" max="300" step="1" placeholder="e.g. 52"></label>
+          <label><span id="ou-calc-home-label">Home / Team B score</span><input id="ou-calc-home" type="number" min="0" max="300" step="1" placeholder="e.g. 49"></label>
+          <label><span>Period (Qtr / Half)</span><input id="ou-calc-period" type="number" min="1" max="4" step="1" placeholder="e.g. 3"></label>
+          <label><span>Clock left (MM:SS)</span><input id="ou-calc-clock" type="text" placeholder="e.g. 05:30" maxlength="8"></label>
+          <label><span>OR Minutes elapsed</span><input id="ou-calc-elapsed" type="number" min="0" max="48" step="0.1" placeholder="e.g. 24.5"></label>
+          <label><span>Over / Under line</span><input id="ou-calc-line" type="number" min="1" max="500" step="0.5" placeholder="e.g. 165.5"></label>
+          <button id="ou-calc-clear" class="button secondary" type="button">Reset</button>
+        </div>
+        <div id="ou-calc-readout" class="ou-calc-readout">
+          <div class="ou-metric"><span>Combined score</span><strong id="ouc-total">—</strong><small id="ouc-split">team split</small></div>
+          <div class="ou-metric"><span>Current PPM</span><strong id="ouc-ppm">—</strong><small id="ouc-ppm-note">pts / min</small></div>
+          <div class="ou-metric"><span>Projected final</span><strong id="ouc-proj">—</strong><small id="ouc-proj-note">simple reg pace</small></div>
+          <div class="ou-metric"><span>Diff vs. line</span><strong id="ouc-diff">—</strong><small>proj − line</small></div>
+          <div class="ou-metric"><span>Points to line</span><strong id="ouc-need">—</strong><small id="ouc-rem">— min left</small></div>
+          <div class="ou-metric"><span>Required PPM</span><strong id="ouc-req">—</strong><small id="ouc-req-note">to hit line</small></div>
+        </div>
+        <div id="ou-calc-insight" class="ou-insight" aria-live="polite" hidden></div>
+        <div id="ou-calc-periods" class="ou-periods" hidden></div>
+      </div>
+
+      <div id="ou-status" class="feed-state" role="status">Loading multi-league Over/Under board…</div>
+      <div class="table-wrap ou-table-wrap">
+        <table class="ou-table">
+          <thead>
+            <tr>
+              <th>League / Status</th>
+              <th>Matchup</th>
+              <th>Score (Total)</th>
+              <th>Clock / Elapsed</th>
+              <th>Current PPM</th>
+              <th>O/U Line</th>
+              <th>Pts Needed</th>
+              <th>Req PPM</th>
+              <th>Pace Proj</th>
+              <th>Diff</th>
+              <th>Over / Under</th>
+            </tr>
+          </thead>
+          <tbody id="ou-tbody"><tr><td colspan="11" class="ou-empty">Loading all leagues…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="fine ou-disclaimer">Lines shown automatically come from free public scoreboard feeds when posted (ESPN). For European, Korean (KBL), Japan (B.League), or unposted games, enter any Over/Under number in the row to save it locally and recalculate instantly. Pace calls reflect simple regulation extrapolation—not a guarantee or wagering recommendation.</p>
+    </section>
+
+    <section id="gameday" class="card gameday-card" aria-labelledby="gameday-title">
+      <div class="section-heading gameday-heading">
+        <div>
+          <p class="kicker">GAME DAY CENTER</p>
+          <h2 id="gameday-title">Live scores, scoring pace, and points per minute</h2>
+          <p class="section-intro">Opens directly onto today’s live public scoreboard with matchup, score, clock, points per minute, and simple pace projections. Click any game for box score, play-by-play, and full live intelligence.</p>
+        </div>
+        <div class="mode-chip"><span class="mode-dot"></span><span id="mode-label">CHECKING LIVE MODE</span></div>
+      </div>
+
+      <div class="sport-bar" role="group" aria-label="Quick sport selector">
+        <button class="sport-chip active" type="button" data-sport="basketball" aria-pressed="true">NCAA Hoops</button>
+        <button class="sport-chip" type="button" data-sport="nba" aria-pressed="false">NBA</button>
+        <button class="sport-chip" type="button" data-sport="nfl" aria-pressed="false">NFL</button>
+        <button class="sport-chip" type="button" data-sport="football" aria-pressed="false">NCAA FB</button>
+        <button class="sport-chip" type="button" data-sport="nhl" aria-pressed="false">NHL</button>
+      </div>
+
+      <div class="controls gameday-controls">
+        <label><span>Sport</span><select id="gameday-sport"><option value="basketball">NCAA men's basketball</option><option value="football">NCAA football</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="nhl">NHL</option></select></label>
+        <label><span>Date</span><input id="gameday-date" type="date"></label>
+        <label><span>Refresh interval</span><select id="gameday-interval"><option value="30" selected>Every 30 seconds</option><option value="60">Every 60 seconds</option><option value="120">Every 2 minutes</option><option value="180">Every 3 minutes</option><option value="300">Every 5 minutes</option></select></label>
+        <button id="gameday-refresh" class="button" type="button">Refresh board</button>
+        <button id="gameday-next-games" class="button secondary" type="button">Next day with games</button>
+        <button id="gameday-featured" class="button secondary" type="button" aria-pressed="false">ESPN Featured Slate</button>
+      </div>
+
+      <div id="provider-detail" class="provider-detail" aria-live="polite"><div class="item">Checking live scoreboard and persistence status…</div></div>
+      <div id="gameday-status" class="feed-state" role="status">Loading live scores and pace metrics…</div>
+      <div id="gameday-live-bridge" class="rn-live-bridge" aria-live="polite" hidden></div>
+
+      <div class="board-tabs" role="tablist" aria-label="Game Day categories">
+        <button class="board-tab active" type="button" role="tab" aria-selected="true" data-board="live">Live Now <span id="count-live">0</span></button>
+        <button class="board-tab" type="button" role="tab" aria-selected="false" data-board="upcoming">Upcoming Games <span id="count-upcoming">0</span></button>
+        <button class="board-tab" type="button" role="tab" aria-selected="false" data-board="final">Final Results <span id="count-final">0</span></button>
+      </div>
+      <div id="gameday-games" class="game-list" aria-live="polite"><div class="directory-empty">Loading live scoreboard…</div></div>
+      <section id="gameday-detail" class="detail-panel" hidden aria-labelledby="gameday-detail-title">
+        <h3 id="gameday-detail-title" class="visually-hidden">Selected game detail</h3>
+      </section>
+    </section>
+
+    <section id="live-intelligence" class="card intelligence-card" aria-labelledby="live-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">LIVE INTELLIGENCE</p>
+          <h2 id="live-title">Observed progression versus the immutable original</h2>
+          <p class="section-intro">Live projections use only verified provider snapshots. Pace extrapolation is clearly labeled and is not a statistically adjusted prediction.</p>
+        </div>
+      </div>
+      <div id="live-intelligence-empty" class="directory-empty">Select a game in Game Day Center to load live intelligence. No live data or synthetic points are shown until an authorized provider record is available.</div>
+      <div id="live-intelligence-content" class="intelligence-content" aria-live="polite"></div>
+    </section>
+
+    <section id="pregame-analysis" class="card" aria-labelledby="real-title">
+      <div class="section-heading">
+        <div><p class="kicker">PREGAME ANALYSIS</p><h2 id="real-title">Select two opponents</h2><p class="section-intro">The opposing-stat baseline preserves offense, defense/allowance, possession, and recent-window evidence side by side.</p></div>
+        <span id="directory-status" class="muted">Loading current-season teams…</span>
+      </div>
+      <div class="controls">
+        <label><span>Sport</span><select id="sport"><option value="basketball">Basketball</option><option value="football">Football</option></select></label>
+        <div class="season-readout"><span>Current season</span><strong id="season-label">Detecting…</strong></div>
+      </div>
+      <div class="opponent-grid">
+        <label><span>Opponent A</span><select id="team-a"><option value="">Loading team directory…</option></select></label>
+        <label><span>Opponent B</span><select id="team-b"><option value="">Loading team directory…</option></select></label>
+      </div>
+      <button id="calculate-real" class="button" type="button">Calculate matchup</button>
+      <p id="real-status" class="message" role="status">Choose two teams. Raw Numbers will retrieve all available completed game statistics behind the scenes.</p>
+      <section id="independent-matchup-intelligence" class="engine-panel imi-panel" aria-labelledby="imi-title">
+        <div class="imi-header">
+          <div>
+            <p class="kicker">FIVE-LAYER RELATIONAL ENGINE · KRYPTONITE STATISTIC</p>
+            <h3 id="imi-title">Independent Matchup Intelligence</h3>
+          </div>
+        </div>
+        <p id="imi-provider-status" class="provenance">Checking configured Gemini provider…</p>
+        <p class="imi-intro">Connects Raw Team Data → Relational Matrix → OSOS / DSOS → Monte Carlo → Independent AI Investigation → Convergence Analysis → Final Report. Runs only when requested — never overwrites existing calculations.</p>
+        <div class="imi-controls">
+          <label class="imi-grow"><span>Optional investigation focus</span>
+            <input id="imi-question" type="text" maxlength="600" placeholder="e.g., Does offensive rebounding create a Kryptonite edge here?">
+          </label>
+          <label class="check-label imi-check"><input id="imi-use-ai" type="checkbox" checked> Run Gemini Layer 3 investigation</label>
+          <button id="imi-run" type="button" class="button" disabled>Run Independent Intelligence</button>
+          <button id="imi-open-chat" type="button" class="button secondary small">Discuss in AI Chat</button>
+        </div>
+        <p id="imi-status" class="message" role="status">Calculate a matchup above, then click Run Independent Intelligence.</p>
+        <div id="imi-output" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="result" class="card result-card" hidden aria-labelledby="result-title">
+      <div class="section-heading">
+        <div><p class="kicker">RESULT</p><h2 id="result-title">Matchup calculation</h2></div>
+        <label class="window-picker"><span>Research window</span><select id="result-window"><option value="season">Current season</option><option value="last5">Last five games</option><option value="last3">Last three games</option></select></label>
+      </div>
+      <p id="result-source" class="provenance"></p>
+      <div id="sos-foundation" class="sos-foundation" aria-live="polite"></div>
+      <div class="score-grid">
+        <div class="score"><span id="score-a-label">Opponent A</span><strong id="score-a">—</strong></div>
+        <div class="score center"><span>Winner</span><strong id="winner">—</strong><small id="margin">—</small></div>
+        <div class="score"><span id="score-b-label">Opponent B</span><strong id="score-b">—</strong></div>
+        <div class="score"><span>Total</span><strong id="total">—</strong></div>
+      </div>
+      <p id="projection-source" class="provenance"></p>
+      <div id="engine-detail"></div>
+      <section id="positional-intelligence" class="engine-panel positional-panel" aria-labelledby="positional-title">
+        <div class="section-heading"><div><p class="kicker">POSITIONAL MATCHUP INTELLIGENCE · ADDITIVE CONTEXT</p><h3 id="positional-title">Where strengths meet weaknesses</h3><p class="section-intro">This layer is independent of the original 50/50 baseline. It scores only comparable, available evidence and identifies missing player-level data instead of filling gaps.</p></div><span id="positional-status" class="mode-chip">Waiting for matchup</span></div>
+        <div id="positional-summary" class="positional-summary"></div>
+        <div id="positional-groups" class="positional-groups"></div>
+        <p id="positional-limitations" class="provenance"></p>
+      </section>
+      <section id="ai-panel" class="engine-panel ai-box" aria-labelledby="ai-title"><h3 id="ai-title">AI Reasoning Intelligence</h3><p id="ai-provider" class="provenance">Checking server configuration…</p><p id="ai-matchup" class="message">Calculate a matchup first.</p><p>Gemini reviews the complete computed evidence packet and explains what the mathematics supports. It does not change the projections, invent unavailable live information, or substitute for verified provider records.</p><label class="check-label"><input id="ai-auto" type="checkbox" checked> Automatically generate one report after a matchup calculation</label><label id="ai-code-label" hidden><span>Private report access code</span><input id="ai-code" type="password" autocomplete="off"></label><label for="ai-question">Ask the AI a matchup question (optional)</label><textarea id="ai-question" maxlength="600" rows="3" placeholder="What is driving the projected total? Are there signs of fatigue or conflicting evidence?"></textarea><div class="main-nav"><button id="ai-generate" type="button" class="button">Generate Intelligence Report</button><button id="ai-refresh" type="button" class="button secondary">Check AI configuration</button><button id="ai-open-chat" type="button" class="button secondary">Continue in AI Chat</button></div><p id="ai-status" class="message" role="status"></p><div id="ai-report"></div></section>
+      <section id="strategic-intelligence" class="engine-panel intel-panel" aria-labelledby="intel-title">
+        <div class="intel-header">
+          <div>
+            <p class="kicker">CHESS-LEVEL STRATEGIC INTELLIGENCE · MULTI-API ROUTER</p>
+            <h3 id="intel-title">Independent Analyst, Hypothesis Engine &amp; Counter-Move Simulation</h3>
+          </div>
+        </div>
+        <p id="intel-router-status" class="provenance">Checking multi-API router and budget…</p>
+        <p class="intel-intro">Interrogates the stats automatically, discovers and tests hypotheses, runs a 7-scenario counter-move simulation separate from Monte Carlo, and flags convergence or disagreement with Raw Numbers without modifying any production formula.</p>
+        <div class="intel-controls">
+          <label><span>Reasoning depth</span>
+            <select id="intel-depth">
+              <option value="auto" selected>Auto (conserves credits — recommended)</option>
+              <option value="standard">Standard (Tier 2 reasoning)</option>
+              <option value="deep">Deep strategic (Tier 3 reasoning)</option>
+              <option value="local">Local Tier 1 only ($0 · deterministic)</option>
+            </select>
+          </label>
+          <label><span>Optional focus question</span>
+            <input id="intel-question" type="text" maxlength="600" placeholder="e.g., Could rebounding flip this matchup for the underdog?">
+          </label>
+          <button id="intel-run" type="button" class="button" disabled>Run Strategic Intelligence</button>
+          <button id="intel-open-chat" type="button" class="button secondary small">Discuss in AI Chat</button>
+        </div>
+        <p id="intel-status" class="message" role="status">Calculate a matchup first to run independent strategic analysis.</p>
+        <div id="intel-output" aria-live="polite"></div>
+      </section>
+      <p class="imi-jump-row"><a class="imi-jump-link" href="#independent-matchup-intelligence">↑ Open Independent Matchup Intelligence (5-Layer Gemini + Kryptonite Analysis)</a></p>
+      <div class="category-grid" id="category-results"></div>
+      <div class="breakdown-heading"><h3>Mathematical breakdown</h3><p id="result-formula"></p></div>
+      <div class="table-wrap"><table><thead><tr><th>Category / statistic</th><th id="head-ao">A offense</th><th id="head-bd">B defense</th><th id="head-ap">A projected</th><th id="head-bo">B offense</th><th id="head-ad">A defense</th><th id="head-bp">B projected</th><th>Advantage</th></tr></thead><tbody id="result-rows"></tbody></table></div>
+    </section>
+
+    <section id="simulation-lab" class="card" hidden aria-labelledby="simulation-lab-title">
+      <div class="section-heading">
+        <div><p class="kicker">SIMULATION LAB</p><h2 id="simulation-lab-title">Inspect the simulated game process</h2><p class="section-intro">These are deterministic model reconstructions, not actual play-by-play. Historical profiles, opposing-rate interactions and possession outcomes are kept separate from verified game records.</p></div>
+      </div>
+      <div id="simulation-lab-content" aria-live="polite"><div class="directory-empty">Calculate a basketball matchup to load the transparent simulation audit.</div></div>
+    </section>
+
+    <section id="historical-validation" class="card history-card" aria-labelledby="history-title">
+      <div class="section-heading">
+        <div><p class="kicker">HISTORICAL VALIDATION</p><h2 id="history-title">Prospective forecasts, verified finals only</h2><p class="section-intro">Original pregame records are preserved before start and evaluated only after a provider-verified final. An empty sample is not a zero-accuracy result.</p></div>
+      </div>
+      <div class="controls history-controls">
+        <label><span>Settled games</span><select id="history-limit"><option value="10">Latest 10</option><option value="50">Latest 50</option><option value="100">Latest 100</option><option value="500">Latest 500</option><option value="1000">Latest 1,000</option></select></label>
+        <label><span>Sport filter</span><select id="history-sport"><option value="">All sports</option><option value="basketball">Basketball</option><option value="football">Football</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="nhl">NHL</option></select></label>
+        <button id="history-refresh" class="button secondary" type="button">Refresh validation</button>
+      </div>
+      <div id="history-status" class="feed-state" role="status">Loading settled forecast records…</div>
+      <div id="history-results" class="history-results"><div class="directory-empty">No validation metrics loaded yet.</div></div>
+      <div id="history-breakdowns" class="history-breakdowns"></div>
+      <div id="history-games" class="table-wrap history-games" hidden></div>
+    </section>
+
+    <section id="formula-lab" class="card formula-lab-card" aria-labelledby="formula-lab-title">
+      <div class="section-heading">
+        <div><p class="kicker">FORMULA LAB</p><h2 id="formula-lab-title">Draft a separate, testable candidate</h2><p class="section-intro">The opposing-stat-50-50-v1 baseline remains unchanged. Candidate weights are normalized only during a future verified evaluation; saving a draft never changes score output.</p></div>
+      </div>
+      <form id="experiment-form">
+        <div class="experiment-topline"><label><span>Candidate name</span><input id="experiment-name" name="name" maxlength="120" placeholder="Example: possession-aware draft" required></label><p class="fine">Every enabled feature needs a non-zero weight and a justification of at least eight characters.</p></div>
+        <div class="experiment-features">
+          <div class="feature-head"><span>Feature</span><span>Draft weight</span><span>Justification</span></div>
+          <label class="feature-row"><span><input type="checkbox" data-feature="possessions"> Possessions</span><input type="number" step="any" data-weight="possessions" placeholder="0.25"><input type="text" data-rationale="possessions" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="offensiveEfficiency"> Offensive efficiency</span><input type="number" step="any" data-weight="offensiveEfficiency" placeholder="0.25"><input type="text" data-rationale="offensiveEfficiency" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="defensiveEfficiency"> Defensive efficiency</span><input type="number" step="any" data-weight="defensiveEfficiency" placeholder="0.25"><input type="text" data-rationale="defensiveEfficiency" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="strengthOfSchedule"> Strength of schedule</span><input type="number" step="any" data-weight="strengthOfSchedule" placeholder="0.25"><input type="text" data-rationale="strengthOfSchedule" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="recentPerformance"> Recent performance</span><input type="number" step="any" data-weight="recentPerformance" placeholder="0.25"><input type="text" data-rationale="recentPerformance" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="homeAway"> Home / away context</span><input type="number" step="any" data-weight="homeAway" placeholder="0.25"><input type="text" data-rationale="homeAway" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="restDays"> Rest days</span><input type="number" step="any" data-weight="restDays" placeholder="0.25"><input type="text" data-rationale="restDays" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="playerAvailability"> Player availability</span><input type="number" step="any" data-weight="playerAvailability" placeholder="0.25"><input type="text" data-rationale="playerAvailability" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+          <label class="feature-row"><span><input type="checkbox" data-feature="scoringOpportunities"> Scoring opportunities</span><input type="number" step="any" data-weight="scoringOpportunities" placeholder="0.25"><input type="text" data-rationale="scoringOpportunities" maxlength="300" placeholder="Explain the observed pre-cutoff signal"></label>
+        </div>
+        <div class="form-actions"><button id="experiment-save" class="button" type="submit">Save isolated draft</button><span id="experiment-status" class="feed-state" role="status">Drafts are stored separately and are never promoted automatically.</span></div>
+      </form>
+      <div class="experiment-history"><h3>Saved candidates</h3><div id="experiment-list"><p class="directory-empty">Loading candidate drafts…</p></div></div>
+    </section>
+
+    <footer><span>RAW NUMBERS</span><span>Real provider data · all completed games eligible · national rank is descriptive only · no fabricated statistics</span></footer>
+  </main>
+  <script src="/ou-line-store.js"></script>
+  <script src="/app.js" type="module"></script>
+  <script src="/gameday.js"></script>
+  <script src="/overunder.js"></script>
+  <script src="/intelligence.js" type="module"></script>
+  <script src="/independent-intelligence.js" type="module"></script>
+  <script src="/analyst-chat.js" defer></script>
+  <script src="/workspace-unify.js" defer></script>
+</body>
+</html>

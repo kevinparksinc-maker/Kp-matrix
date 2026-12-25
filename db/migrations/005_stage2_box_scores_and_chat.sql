@@ -1,0 +1,77 @@
+-- Stage 2 + Interactive Analyst Chat Migration (MySQL mirror)
+-- Durable team box scores with exact Oliver possessions and strict as-of-date querying,
+-- plus persistent multi-turn AI Analyst Chat threads and pinned notes.
+
+CREATE TABLE IF NOT EXISTS rn_team_box_scores (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  provider VARCHAR(64) NOT NULL,
+  league_id VARCHAR(32) NOT NULL,
+  provider_game_id VARCHAR(64) NOT NULL,
+  team_id VARCHAR(64) NOT NULL,
+  team_name VARCHAR(160) NOT NULL,
+  opponent_id VARCHAR(64) NULL,
+  opponent_name VARCHAR(160) NULL,
+  game_date VARCHAR(10) NOT NULL,
+  starts_at DATETIME(3) NULL,
+  season VARCHAR(32) NULL,
+  is_home TINYINT(1) NULL,
+  completed TINYINT(1) NOT NULL DEFAULT 1,
+  overtime TINYINT(1) NOT NULL DEFAULT 0,
+  minutes DOUBLE NULL,
+  points INT NULL,
+  points_allowed INT NULL,
+  fgm INT NULL,
+  fga INT NULL,
+  two_pm INT NULL,
+  two_pa INT NULL,
+  three_pm INT NULL,
+  three_pa INT NULL,
+  ftm INT NULL,
+  fta INT NULL,
+  orb INT NULL,
+  drb INT NULL,
+  trb INT NULL,
+  assists INT NULL,
+  steals INT NULL,
+  blocks INT NULL,
+  turnovers INT NULL,
+  fouls INT NULL,
+  possessions DOUBLE NULL,
+  opp_possessions DOUBLE NULL,
+  off_eff DOUBLE NULL,
+  def_eff DOUBLE NULL,
+  possession_formula_version VARCHAR(64) NOT NULL,
+  source_payload LONGTEXT NULL,
+  retrieved_at DATETIME(3) NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  UNIQUE KEY uq_rn_boxscore_team (provider, league_id, provider_game_id, team_id),
+  KEY idx_rn_boxscore_asof (league_id, team_id, game_date),
+  KEY idx_rn_boxscore_date (league_id, game_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rn_chat_threads (
+  id VARCHAR(64) NOT NULL PRIMARY KEY,
+  title VARCHAR(180) NOT NULL,
+  scope VARCHAR(24) NOT NULL DEFAULT 'slate',
+  league_id VARCHAR(32) NULL,
+  game_id VARCHAR(64) NULL,
+  calculation_id VARCHAR(64) NULL,
+  context_summary_json LONGTEXT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  KEY idx_rn_chat_threads_updated (updated_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rn_chat_messages (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  thread_id VARCHAR(64) NOT NULL,
+  role VARCHAR(16) NOT NULL,
+  content LONGTEXT NOT NULL,
+  tool_calls_json LONGTEXT NULL,
+  pinned TINYINT(1) NOT NULL DEFAULT 0,
+  interaction_id VARCHAR(128) NULL,
+  model VARCHAR(80) NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  KEY idx_rn_chat_messages_thread (thread_id, id),
+  CONSTRAINT fk_rn_chat_messages_thread FOREIGN KEY (thread_id) REFERENCES rn_chat_threads(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

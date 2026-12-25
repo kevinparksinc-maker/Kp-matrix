@@ -1,0 +1,564 @@
+{
+  "sport": "football",
+  "gameId": "synthetic-football",
+  "seasonId": "2026-demo",
+  "asOf": "2026-11-20T00:00:00Z",
+  "startsAt": "2026-11-21T00:00:00Z",
+  "venue": "A",
+  "teamA": {
+    "id": "A",
+    "name": "Example Alpha",
+    "games": [
+      {
+        "id": "A-0",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-01T18:00:00Z",
+        "endedAt": "2026-11-01T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 34,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 19,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      },
+      {
+        "id": "A-1",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-02T18:00:00Z",
+        "endedAt": "2026-11-02T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 35,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 20,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      },
+      {
+        "id": "A-2",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-03T18:00:00Z",
+        "endedAt": "2026-11-03T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 36,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 21,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      },
+      {
+        "id": "A-3",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-04T18:00:00Z",
+        "endedAt": "2026-11-04T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 37,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 22,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      },
+      {
+        "id": "A-4",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-05T18:00:00Z",
+        "endedAt": "2026-11-05T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 38,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 23,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      },
+      {
+        "id": "A-5",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-06T18:00:00Z",
+        "endedAt": "2026-11-06T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 39,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 24,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      },
+      {
+        "id": "A-6",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-07T18:00:00Z",
+        "endedAt": "2026-11-07T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 40,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 25,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      },
+      {
+        "id": "A-7",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-08T18:00:00Z",
+        "endedAt": "2026-11-08T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 41,
+          "passYards": 260,
+          "rushYards": 175,
+          "totalYards": 435,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 48,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        },
+        "against": {
+          "points": 26,
+          "passYards": 185,
+          "rushYards": 100,
+          "totalYards": 285,
+          "passYpa": 5.5,
+          "rushYpa": 3,
+          "thirdDownPct": 30,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        }
+      }
+    ]
+  },
+  "teamB": {
+    "id": "B",
+    "name": "Example Beta",
+    "games": [
+      {
+        "id": "B-0",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-01T18:00:00Z",
+        "endedAt": "2026-11-01T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 20,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 29,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      },
+      {
+        "id": "B-1",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-02T18:00:00Z",
+        "endedAt": "2026-11-02T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 21,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 30,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      },
+      {
+        "id": "B-2",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-03T18:00:00Z",
+        "endedAt": "2026-11-03T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 22,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 31,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      },
+      {
+        "id": "B-3",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-04T18:00:00Z",
+        "endedAt": "2026-11-04T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 23,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 32,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      },
+      {
+        "id": "B-4",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-05T18:00:00Z",
+        "endedAt": "2026-11-05T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 24,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 33,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      },
+      {
+        "id": "B-5",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-06T18:00:00Z",
+        "endedAt": "2026-11-06T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 25,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 34,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      },
+      {
+        "id": "B-6",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-07T18:00:00Z",
+        "endedAt": "2026-11-07T21:00:00Z",
+        "venue": "away",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 26,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 35,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      },
+      {
+        "id": "B-7",
+        "seasonId": "2026-demo",
+        "status": "final",
+        "startsAt": "2026-11-08T18:00:00Z",
+        "endedAt": "2026-11-08T21:00:00Z",
+        "venue": "home",
+        "source": {
+          "url": "https://example.invalid/synthetic-data",
+          "retrievedAt": "2026-11-19T00:00:00Z"
+        },
+        "for": {
+          "points": 27,
+          "passYards": 190,
+          "rushYards": 110,
+          "totalYards": 300,
+          "passYpa": 6,
+          "rushYpa": 3.5,
+          "thirdDownPct": 32,
+          "turnovers": 2,
+          "possessionMinutes": 28
+        },
+        "against": {
+          "points": 36,
+          "passYards": 270,
+          "rushYards": 180,
+          "totalYards": 450,
+          "passYpa": 8,
+          "rushYpa": 5,
+          "thirdDownPct": 50,
+          "turnovers": 1,
+          "possessionMinutes": 32
+        }
+      }
+    ]
+  }
+}

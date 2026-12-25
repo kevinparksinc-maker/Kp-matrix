@@ -1,0 +1,2811 @@
+{
+  "sport": "basketball",
+  "league": "NCAA-demo",
+  "seasonId": "synthetic-2024",
+  "gameId": "synthetic-match",
+  "asOf": "2025-01-19T12:00:00Z",
+  "startsAt": "2025-01-20T00:00:00Z",
+  "teamAId": "T9",
+  "teamBId": "T0",
+  "source": {
+    "url": "https://example.invalid/synthetic-population",
+    "availableAt": "2025-01-19T00:00:00Z"
+  },
+  "population": {
+    "sport": "basketball",
+    "league": "NCAA-demo",
+    "seasonId": "synthetic-2024",
+    "source": {
+      "url": "https://example.invalid/synthetic-population",
+      "availableAt": "2025-01-19T00:00:00Z"
+    },
+    "eligibleTeamIds": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9"
+    ],
+    "teams": [
+      {
+        "id": "T0",
+        "name": "Synthetic 0",
+        "games": [
+          {
+            "id": "T0-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 65,
+              "pointsPer100": {
+                "numerator": 65,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 15,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 5,
+                "denominator": 25
+              },
+              "turnovers": 15,
+              "possessions": 70
+            },
+            "against": {
+              "points": 85,
+              "pointsPer100": {
+                "numerator": 85,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 25,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 15,
+                "denominator": 25
+              },
+              "turnovers": 8,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T0-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 65,
+              "pointsPer100": {
+                "numerator": 65,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 15,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 5,
+                "denominator": 26
+              },
+              "turnovers": 15,
+              "possessions": 71
+            },
+            "against": {
+              "points": 85,
+              "pointsPer100": {
+                "numerator": 85,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 25,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 15,
+                "denominator": 26
+              },
+              "turnovers": 8,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T0-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 65,
+              "pointsPer100": {
+                "numerator": 65,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 15,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 5,
+                "denominator": 27
+              },
+              "turnovers": 15,
+              "possessions": 72
+            },
+            "against": {
+              "points": 85,
+              "pointsPer100": {
+                "numerator": 85,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 25,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 15,
+                "denominator": 27
+              },
+              "turnovers": 8,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T0-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 65,
+              "pointsPer100": {
+                "numerator": 65,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 15,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 5,
+                "denominator": 28
+              },
+              "turnovers": 15,
+              "possessions": 73
+            },
+            "against": {
+              "points": 85,
+              "pointsPer100": {
+                "numerator": 85,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 25,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 15,
+                "denominator": 28
+              },
+              "turnovers": 8,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T0-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 65,
+              "pointsPer100": {
+                "numerator": 65,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 15,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 5,
+                "denominator": 29
+              },
+              "turnovers": 15,
+              "possessions": 74
+            },
+            "against": {
+              "points": 85,
+              "pointsPer100": {
+                "numerator": 85,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 25,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 15,
+                "denominator": 29
+              },
+              "turnovers": 8,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T0-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 65,
+              "pointsPer100": {
+                "numerator": 65,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 15,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 5,
+                "denominator": 30
+              },
+              "turnovers": 15,
+              "possessions": 75
+            },
+            "against": {
+              "points": 85,
+              "pointsPer100": {
+                "numerator": 85,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 25,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 15,
+                "denominator": 30
+              },
+              "turnovers": 8,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T1",
+        "name": "Synthetic 1",
+        "games": [
+          {
+            "id": "T1-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 25
+              },
+              "turnovers": 14,
+              "possessions": 70
+            },
+            "against": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 25
+              },
+              "turnovers": 9,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T1-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 26
+              },
+              "turnovers": 14,
+              "possessions": 71
+            },
+            "against": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 26
+              },
+              "turnovers": 9,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T1-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 27
+              },
+              "turnovers": 14,
+              "possessions": 72
+            },
+            "against": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 27
+              },
+              "turnovers": 9,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T1-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 28
+              },
+              "turnovers": 14,
+              "possessions": 73
+            },
+            "against": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 28
+              },
+              "turnovers": 9,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T1-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 29
+              },
+              "turnovers": 14,
+              "possessions": 74
+            },
+            "against": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 29
+              },
+              "turnovers": 9,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T1-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 30
+              },
+              "turnovers": 14,
+              "possessions": 75
+            },
+            "against": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 30
+              },
+              "turnovers": 9,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T2",
+        "name": "Synthetic 2",
+        "games": [
+          {
+            "id": "T2-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 25
+              },
+              "turnovers": 13,
+              "possessions": 70
+            },
+            "against": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 25
+              },
+              "turnovers": 10,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T2-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 26
+              },
+              "turnovers": 13,
+              "possessions": 71
+            },
+            "against": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 26
+              },
+              "turnovers": 10,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T2-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 27
+              },
+              "turnovers": 13,
+              "possessions": 72
+            },
+            "against": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 27
+              },
+              "turnovers": 10,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T2-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 28
+              },
+              "turnovers": 13,
+              "possessions": 73
+            },
+            "against": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 28
+              },
+              "turnovers": 10,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T2-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 29
+              },
+              "turnovers": 13,
+              "possessions": 74
+            },
+            "against": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 29
+              },
+              "turnovers": 10,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T2-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 30
+              },
+              "turnovers": 13,
+              "possessions": 75
+            },
+            "against": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 30
+              },
+              "turnovers": 10,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T3",
+        "name": "Synthetic 3",
+        "games": [
+          {
+            "id": "T3-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 25
+              },
+              "turnovers": 12,
+              "possessions": 70
+            },
+            "against": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 25
+              },
+              "turnovers": 11,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T3-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 26
+              },
+              "turnovers": 12,
+              "possessions": 71
+            },
+            "against": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 26
+              },
+              "turnovers": 11,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T3-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 27
+              },
+              "turnovers": 12,
+              "possessions": 72
+            },
+            "against": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 27
+              },
+              "turnovers": 11,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T3-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 28
+              },
+              "turnovers": 12,
+              "possessions": 73
+            },
+            "against": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 28
+              },
+              "turnovers": 11,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T3-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 29
+              },
+              "turnovers": 12,
+              "possessions": 74
+            },
+            "against": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 29
+              },
+              "turnovers": 11,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T3-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 30
+              },
+              "turnovers": 12,
+              "possessions": 75
+            },
+            "against": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 30
+              },
+              "turnovers": 11,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T4",
+        "name": "Synthetic 4",
+        "games": [
+          {
+            "id": "T4-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 25
+              },
+              "turnovers": 11,
+              "possessions": 70
+            },
+            "against": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 25
+              },
+              "turnovers": 12,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T4-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 26
+              },
+              "turnovers": 11,
+              "possessions": 71
+            },
+            "against": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 26
+              },
+              "turnovers": 12,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T4-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 27
+              },
+              "turnovers": 11,
+              "possessions": 72
+            },
+            "against": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 27
+              },
+              "turnovers": 12,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T4-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 28
+              },
+              "turnovers": 11,
+              "possessions": 73
+            },
+            "against": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 28
+              },
+              "turnovers": 12,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T4-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 29
+              },
+              "turnovers": 11,
+              "possessions": 74
+            },
+            "against": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 29
+              },
+              "turnovers": 12,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T4-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 30
+              },
+              "turnovers": 11,
+              "possessions": 75
+            },
+            "against": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 30
+              },
+              "turnovers": 12,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T5",
+        "name": "Synthetic 5",
+        "games": [
+          {
+            "id": "T5-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 25
+              },
+              "turnovers": 10,
+              "possessions": 70
+            },
+            "against": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 25
+              },
+              "turnovers": 13,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T5-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 26
+              },
+              "turnovers": 10,
+              "possessions": 71
+            },
+            "against": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 26
+              },
+              "turnovers": 13,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T5-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 27
+              },
+              "turnovers": 10,
+              "possessions": 72
+            },
+            "against": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 27
+              },
+              "turnovers": 13,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T5-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 28
+              },
+              "turnovers": 10,
+              "possessions": 73
+            },
+            "against": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 28
+              },
+              "turnovers": 13,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T5-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 29
+              },
+              "turnovers": 10,
+              "possessions": 74
+            },
+            "against": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 29
+              },
+              "turnovers": 13,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T5-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 30
+              },
+              "turnovers": 10,
+              "possessions": 75
+            },
+            "against": {
+              "points": 75,
+              "pointsPer100": {
+                "numerator": 75,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 20,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 10,
+                "denominator": 30
+              },
+              "turnovers": 13,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T6",
+        "name": "Synthetic 6",
+        "games": [
+          {
+            "id": "T6-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 25
+              },
+              "turnovers": 9,
+              "possessions": 70
+            },
+            "against": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 25
+              },
+              "turnovers": 14,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T6-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 26
+              },
+              "turnovers": 9,
+              "possessions": 71
+            },
+            "against": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 26
+              },
+              "turnovers": 14,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T6-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 27
+              },
+              "turnovers": 9,
+              "possessions": 72
+            },
+            "against": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 27
+              },
+              "turnovers": 14,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T6-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 28
+              },
+              "turnovers": 9,
+              "possessions": 73
+            },
+            "against": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 28
+              },
+              "turnovers": 14,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T6-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 29
+              },
+              "turnovers": 9,
+              "possessions": 74
+            },
+            "against": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 29
+              },
+              "turnovers": 14,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T6-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 77,
+              "pointsPer100": {
+                "numerator": 77,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 21,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 11,
+                "denominator": 30
+              },
+              "turnovers": 9,
+              "possessions": 75
+            },
+            "against": {
+              "points": 73,
+              "pointsPer100": {
+                "numerator": 73,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 19,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 9,
+                "denominator": 30
+              },
+              "turnovers": 14,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T7",
+        "name": "Synthetic 7",
+        "games": [
+          {
+            "id": "T7-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 25
+              },
+              "turnovers": 8,
+              "possessions": 70
+            },
+            "against": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 25
+              },
+              "turnovers": 15,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T7-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 26
+              },
+              "turnovers": 8,
+              "possessions": 71
+            },
+            "against": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 26
+              },
+              "turnovers": 15,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T7-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 27
+              },
+              "turnovers": 8,
+              "possessions": 72
+            },
+            "against": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 27
+              },
+              "turnovers": 15,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T7-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 28
+              },
+              "turnovers": 8,
+              "possessions": 73
+            },
+            "against": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 28
+              },
+              "turnovers": 15,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T7-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 29
+              },
+              "turnovers": 8,
+              "possessions": 74
+            },
+            "against": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 29
+              },
+              "turnovers": 15,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T7-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 79,
+              "pointsPer100": {
+                "numerator": 79,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 22,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 12,
+                "denominator": 30
+              },
+              "turnovers": 8,
+              "possessions": 75
+            },
+            "against": {
+              "points": 71,
+              "pointsPer100": {
+                "numerator": 71,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 18,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 8,
+                "denominator": 30
+              },
+              "turnovers": 15,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T8",
+        "name": "Synthetic 8",
+        "games": [
+          {
+            "id": "T8-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 25
+              },
+              "turnovers": 7,
+              "possessions": 70
+            },
+            "against": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 25
+              },
+              "turnovers": 16,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T8-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 26
+              },
+              "turnovers": 7,
+              "possessions": 71
+            },
+            "against": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 26
+              },
+              "turnovers": 16,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T8-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 27
+              },
+              "turnovers": 7,
+              "possessions": 72
+            },
+            "against": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 27
+              },
+              "turnovers": 16,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T8-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 28
+              },
+              "turnovers": 7,
+              "possessions": 73
+            },
+            "against": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 28
+              },
+              "turnovers": 16,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T8-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 29
+              },
+              "turnovers": 7,
+              "possessions": 74
+            },
+            "against": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 29
+              },
+              "turnovers": 16,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T8-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 81,
+              "pointsPer100": {
+                "numerator": 81,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 23,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 13,
+                "denominator": 30
+              },
+              "turnovers": 7,
+              "possessions": 75
+            },
+            "against": {
+              "points": 69,
+              "pointsPer100": {
+                "numerator": 69,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 17,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 7,
+                "denominator": 30
+              },
+              "turnovers": 16,
+              "possessions": 75
+            }
+          }
+        ]
+      },
+      {
+        "id": "T9",
+        "name": "Synthetic 9",
+        "games": [
+          {
+            "id": "T9-0",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-01T12:00:00Z",
+            "endedAt": "2025-01-01T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 25
+              },
+              "turnovers": 6,
+              "possessions": 70
+            },
+            "against": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 70
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 40
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 25
+              },
+              "turnovers": 17,
+              "possessions": 70
+            }
+          },
+          {
+            "id": "T9-1",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-02T12:00:00Z",
+            "endedAt": "2025-01-02T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 26
+              },
+              "turnovers": 6,
+              "possessions": 71
+            },
+            "against": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 71
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 41
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 26
+              },
+              "turnovers": 17,
+              "possessions": 71
+            }
+          },
+          {
+            "id": "T9-2",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-03T12:00:00Z",
+            "endedAt": "2025-01-03T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 27
+              },
+              "turnovers": 6,
+              "possessions": 72
+            },
+            "against": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 72
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 42
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 27
+              },
+              "turnovers": 17,
+              "possessions": 72
+            }
+          },
+          {
+            "id": "T9-3",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-04T12:00:00Z",
+            "endedAt": "2025-01-04T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 28
+              },
+              "turnovers": 6,
+              "possessions": 73
+            },
+            "against": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 73
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 43
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 28
+              },
+              "turnovers": 17,
+              "possessions": 73
+            }
+          },
+          {
+            "id": "T9-4",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-05T12:00:00Z",
+            "endedAt": "2025-01-05T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 29
+              },
+              "turnovers": 6,
+              "possessions": 74
+            },
+            "against": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 74
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 44
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 29
+              },
+              "turnovers": 17,
+              "possessions": 74
+            }
+          },
+          {
+            "id": "T9-5",
+            "seasonId": "synthetic-2024",
+            "status": "final",
+            "startsAt": "2025-01-06T12:00:00Z",
+            "endedAt": "2025-01-06T15:00:00Z",
+            "source": {
+              "url": "https://example.invalid/synthetic-population",
+              "availableAt": "2025-01-19T00:00:00Z"
+            },
+            "for": {
+              "points": 83,
+              "pointsPer100": {
+                "numerator": 83,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 24,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 14,
+                "denominator": 30
+              },
+              "turnovers": 6,
+              "possessions": 75
+            },
+            "against": {
+              "points": 67,
+              "pointsPer100": {
+                "numerator": 67,
+                "denominator": 75
+              },
+              "twoPointPct": {
+                "numerator": 16,
+                "denominator": 45
+              },
+              "threePointPct": {
+                "numerator": 6,
+                "denominator": 30
+              },
+              "turnovers": 17,
+              "possessions": 75
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "rankA": 1,
+    "rankB": 2,
+    "rankingSystem": "synthetic",
+    "rankSource": {
+      "url": "https://example.invalid/synthetic-population",
+      "availableAt": "2025-01-19T00:00:00Z"
+    },
+    "postseason": true,
+    "source": {
+      "url": "https://example.invalid/synthetic-population",
+      "availableAt": "2025-01-19T00:00:00Z"
+    }
+  }
+}
