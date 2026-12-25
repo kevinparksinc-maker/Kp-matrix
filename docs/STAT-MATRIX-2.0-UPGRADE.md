@@ -27,6 +27,7 @@ Keep the existing RAW NUMBERS calculation baseline, provider provenance, durable
 
 - Added shared per-team full-game PPM, rolling 2/3/5-minute PPM (only where snapshot spacing supports it), combined PPM, PPM differential, observed scoreless intervals, and deficit-closure rate.
 - Live detail now displays both teams' rolling PPM and a comeback-rate scenario without inventing win probabilities.
+- Live Intelligence can launch the existing streaming AI Analyst with a structured evidence packet covering score, clock, PPM, rolling windows, deficit closure, scoring drought, total projection, unknowns, and counter-signals.
 - Historical score snapshots are passed with separate home/away scores so team-level rates can be measured.
 
 - Extend Game Day detail with score differential, period/clock, possession/pace evidence, and persisted snapshot trend.
