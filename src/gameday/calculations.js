@@ -279,6 +279,19 @@ export function scoringTrend(snapshots = [], { minIntervalMinutes = MIN_TREND_IN
   };
 }
 
+/**
+ * Capture rolling live-score observations between five-minute checkpoints.
+ * The bucket key throttles writes to one snapshot per 30 seconds per game.
+ */
+export function liveSnapshotCheckpoint(game, nowMs = Date.now()) {
+  if (game?.status !== 'live' || !['basketball', 'nba', 'wcb'].includes(game.sport)) return null;
+  const elapsed = elapsedRegulationMinutes(game);
+  if (elapsed === null) return null;
+  const bucket = Math.floor(Number(nowMs) / 30000);
+  if (!Number.isFinite(bucket)) return null;
+  return { key: `live-${bucket}`, targetElapsedMinutes: elapsed, observedElapsedMinutes: elapsed };
+}
+
 export function basketballCheckpoint(game) {
   if (game?.sport !== 'basketball') return null;
   const elapsed = elapsedRegulationMinutes(game);
