@@ -43,9 +43,15 @@ const FOOTBALL_GROUPS = [
     metrics: [
       ['Sacks allowed', 'lower', g => get(g, 'againstStats.sacks')],
       ['Pressure allowed', 'lower', g => get(g, 'againstStats.pressures') ?? get(g, 'againstStats.pressure')],
+      ['QB hits allowed', 'lower', g => get(g, 'againstStats.qbhits') ?? get(g, 'againstStats.quarterbackhits')],
+      ['Pressure rate allowed', 'lower', g => { const pressure = n(get(g, 'againstStats.pressures') ?? get(g, 'againstStats.pressure')); const attempts = n(get(g, 'againstStats.passingattempts') ?? get(g, 'againstStats.passattempts')); return pressure !== null && attempts > 0 ? pressure / attempts * 100 : null; }],
+      ['Run stuffs allowed', 'lower', g => get(g, 'againstStats.runstuffs') ?? get(g, 'againstStats.stuffs')],
       ['Tackles for loss allowed', 'lower', g => get(g, 'againstStats.tacklesforloss')],
       ['Defensive sack production', 'higher', g => get(g, 'stats.sacks')],
       ['Pressure generation', 'higher', g => get(g, 'stats.pressures') ?? get(g, 'stats.pressure')],
+      ['QB hits generated', 'higher', g => get(g, 'stats.qbhits') ?? get(g, 'stats.quarterbackhits')],
+      ['Pressure rate generated', 'higher', g => { const pressure = n(get(g, 'stats.pressures') ?? get(g, 'stats.pressure')); const attempts = n(get(g, 'stats.passingattempts') ?? get(g, 'stats.passattempts')); return pressure !== null && attempts > 0 ? pressure / attempts * 100 : null; }],
+      ['Run stuffs generated', 'higher', g => get(g, 'stats.runstuffs') ?? get(g, 'stats.stuffs')],
       ['Interior disruption', 'higher', g => get(g, 'stats.interiordisruptions')]
     ]
   },
