@@ -253,6 +253,19 @@
       </div>
       <p id="projection-source" class="provenance"></p>
       <div id="engine-detail"></div>
+      <section id="game-intelligence-panel" class="engine-panel" aria-labelledby="game-intelligence-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">STAT MATRIX 2.0 · GAME INTELLIGENCE</p>
+            <h3 id="game-intelligence-title">Score, total &amp; winning-margin map</h3>
+            <p class="section-intro">Explore the existing Monte Carlo distribution by margin band and compare its total-score range with a line you enter. Frequencies are model outputs, not calibrated probabilities.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <label><span>Optional Over / Under line</span><input id="gi-total-line" type="number" min="0.5" max="500" step="0.5" placeholder="e.g. 174.5"></label>
+        </div>
+        <div id="game-intelligence-output" aria-live="polite"><p class="provenance">Calculate a basketball matchup to load its score and margin distribution.</p></div>
+      </section>
       <section id="positional-intelligence" class="engine-panel positional-panel" aria-labelledby="positional-title">
         <div class="section-heading"><div><p class="kicker">POSITIONAL MATCHUP INTELLIGENCE · ADDITIVE CONTEXT</p><h3 id="positional-title">Where strengths meet weaknesses</h3><p class="section-intro">This layer is independent of the original 50/50 baseline. It scores only comparable, available evidence and identifies missing player-level data instead of filling gaps.</p></div><span id="positional-status" class="mode-chip">Waiting for matchup</span></div>
         <div id="positional-summary" class="positional-summary"></div>
@@ -345,6 +358,7 @@
   <script src="/gameday.js"></script>
   <script src="/overunder.js" type="module"></script>
   <script src="/intelligence.js" type="module"></script>
+  <script src="/game-intelligence.js" type="module"></script>
   <script src="/independent-intelligence.js" type="module"></script>
   <script src="/analyst-chat.js" defer></script>
   <script src="/workspace-unify.js" defer></script>
