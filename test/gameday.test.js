@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liveIntelligence, elapsedRegulationMinutes, basketballCheckpoint, evaluateForecasts, normalizeExperimentalFeatures, pointsPerMinute } from '../src/gameday/calculations.js';
+import { liveIntelligence, elapsedRegulationMinutes, basketballCheckpoint, evaluateForecasts, normalizeExperimentalFeatures, pointsPerMinute, evaluateOverUnder } from '../src/gameday/calculations.js';
 import { getGameDay, gameDayStatus, matchForecastProjection } from '../src/gameday/service.js';
 import { dateOnlyInTimeZone } from '../src/providers/cfbd.js';
 
@@ -40,6 +40,13 @@ test('team points-per-minute uses each team score divided by elapsed regulation 
   assert.equal(pointsPerMinute(30, 0), null);
   assert.equal(pointsPerMinute(null, 10), null);
   assert.equal(pointsPerMinute(30, null), null);
+});
+
+test('Over/Under calculation uses the same separate team PPM formula', () => {
+  const result = evaluateOverUnder({ homeScore: 30, awayScore: 25, elapsedMinutes: 10, regulationMinutes: 40, line: 220, status: 'live' });
+  assert.equal(result.homePPM, 3);
+  assert.equal(result.awayPPM, 2.5);
+  assert.equal(result.currentPPM, 5.5);
 });
 
 test('live intelligence exposes separate home, away and combined team scoring rates', () => {
