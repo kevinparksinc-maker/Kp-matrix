@@ -120,19 +120,20 @@ function score(value) {
 const roundPpm = value => Number.isFinite(value) ? Math.roundPpm(value * 100) / 100 : null;
 
 export function buildTeamPpmIntelligence({ homeScore, awayScore, elapsedMinutes, remainingMinutes = null, snapshots = [] } = {}) {
-  const valid = (snapshots || []).filter(row => row && Number.isFinite(Number(row.elapsedMinutes)) && Number.isFinite(Number(row.homeScore)) && Number.isFinite(Number(row.awayScore)) && Number(row.elapsedMinutes) >= 0 && Number(row.homeScore) >= 0 && Number(row.awayScore) >= 0)
+  const isNum = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+  const valid = (snapshots || []).filter(row => row && isNum(row.elapsedMinutes) && isNum(row.homeScore) && isNum(row.awayScore) && Number(row.elapsedMinutes) >= 0 && Number(row.homeScore) >= 0 && Number(row.awayScore) >= 0)
     .map(row => ({ elapsedMinutes: Number(row.elapsedMinutes), homeScore: Number(row.homeScore), awayScore: Number(row.awayScore) })).sort((a, b) => a.elapsedMinutes - b.elapsedMinutes);
-  if (Number.isFinite(Number(elapsedMinutes)) && Number(elapsedMinutes) > 0 && Number.isFinite(Number(homeScore)) && Number.isFinite(Number(awayScore))) valid.push({ elapsedMinutes: Number(elapsedMinutes), homeScore: Number(homeScore), awayScore: Number(awayScore) });
+  if (isNum(elapsedMinutes) && Number(elapsedMinutes) > 0 && isNum(homeScore) && isNum(awayScore)) valid.push({ elapsedMinutes: Number(elapsedMinutes), homeScore: Number(homeScore), awayScore: Number(awayScore) });
   const byTime = new Map(); for (const row of valid) byTime.set(row.elapsedMinutes, row);
   const rows = [...byTime.values()].sort((a, b) => a.elapsedMinutes - b.elapsedMinutes);
-  const elapsed = Number.isFinite(Number(elapsedMinutes)) && Number(elapsedMinutes) > 0 ? Number(elapsedMinutes) : null;
-  const home = Number.isFinite(Number(homeScore)) ? Number(homeScore) : null;
-  const away = Number.isFinite(Number(awayScore)) ? Number(awayScore) : null;
+  const elapsed = isNum(elapsedMinutes) && Number(elapsedMinutes) > 0 ? Number(elapsedMinutes) : null;
+  const home = isNum(homeScore) ? Number(homeScore) : null;
+  const away = isNum(awayScore) ? Number(awayScore) : null;
   const full = elapsed !== null && home !== null && away !== null ? { home: home / elapsed, away: away / elapsed, combined: (home + away) / elapsed } : { home: null, away: null, combined: null };
   const latest = rows.at(-1) || null; const rolling = {};
   for (const windowMinutes of [2, 3, 5]) {
     const base = latest ? [...rows].reverse().find(row => latest.elapsedMinutes - row.elapsedMinutes >= windowMinutes - 1e-9) : null;
-    const span = base && latest ? latest.elapsedMinutes - base.elapsedMinutes : null; const usable = Boolean(base && latest && span > 0);
+    const span = base && latest ? latest.elapsedMinutes - base.elapsedMinutes : null; const usable = Boolean(base && latest && span > 0 && span <= windowMinutes * 1.5);
     rolling[windowMinutes] = { windowMinutes, observedMinutes: usable ? roundPpm(span) : null, home: usable ? roundPpm((latest.homeScore - base.homeScore) / span) : null, away: usable ? roundPpm((latest.awayScore - base.awayScore) / span) : null, combined: usable ? roundPpm(((latest.homeScore - base.homeScore) + (latest.awayScore - base.awayScore)) / span) : null, source: usable ? 'observed_score_snapshots' : 'insufficient_snapshot_spacing' };
   }
   let closure = { trailingTeam: null, deficit: null, pointsPerMinute: null, estimatedMinutesToTie: null, status: 'unavailable' };
