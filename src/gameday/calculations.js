@@ -113,6 +113,40 @@ function score(value) {
   return n !== null && n >= 0 ? n : null;
 }
 
+/**
+ * Shared live basketball scoring-rate model. Rolling rates require observed
+ * score snapshots spanning each requested window; no interpolation or invented events.
+ */
+export function buildTeamPpmIntelligence({ homeScore, awayScore, elapsedMinutes, remainingMinutes = null, snapshots = [] } = {}) {
+  const valid = (snapshots || []).filter(row => row && Number.isFinite(Number(row.elapsedMinutes)) && Number.isFinite(Number(row.homeScore)) && Number.isFinite(Number(row.awayScore)) && Number(row.elapsedMinutes) >= 0 && Number(row.homeScore) >= 0 && Number(row.awayScore) >= 0)
+    .map(row => ({ elapsedMinutes: Number(row.elapsedMinutes), homeScore: Number(row.homeScore), awayScore: Number(row.awayScore) })).sort((a, b) => a.elapsedMinutes - b.elapsedMinutes);
+  if (Number.isFinite(Number(elapsedMinutes)) && Number(elapsedMinutes) > 0 && Number.isFinite(Number(homeScore)) && Number.isFinite(Number(awayScore))) valid.push({ elapsedMinutes: Number(elapsedMinutes), homeScore: Number(homeScore), awayScore: Number(awayScore) });
+  const byTime = new Map(); for (const row of valid) byTime.set(row.elapsedMinutes, row);
+  const rows = [...byTime.values()].sort((a, b) => a.elapsedMinutes - b.elapsedMinutes);
+  const elapsed = Number.isFinite(Number(elapsedMinutes)) && Number(elapsedMinutes) > 0 ? Number(elapsedMinutes) : null;
+  const home = Number.isFinite(Number(homeScore)) ? Number(homeScore) : null;
+  const away = Number.isFinite(Number(awayScore)) ? Number(awayScore) : null;
+  const full = elapsed !== null && home !== null && away !== null ? { home: home / elapsed, away: away / elapsed, combined: (home + away) / elapsed } : { home: null, away: null, combined: null };
+  const latest = rows.at(-1) || null; const rolling = {};
+  for (const windowMinutes of [2, 3, 5]) {
+    const base = latest ? [...rows].reverse().find(row => latest.elapsedMinutes - row.elapsedMinutes >= windowMinutes - 1e-9) : null;
+    const span = base && latest ? latest.elapsedMinutes - base.elapsedMinutes : null; const usable = Boolean(base && latest && span > 0);
+    rolling[windowMinutes] = { windowMinutes, observedMinutes: usable ? round(span) : null, home: usable ? round((latest.homeScore - base.homeScore) / span) : null, away: usable ? round((latest.awayScore - base.awayScore) / span) : null, combined: usable ? round(((latest.homeScore - base.homeScore) + (latest.awayScore - base.awayScore)) / span) : null, source: usable ? 'observed_score_snapshots' : 'insufficient_snapshot_spacing' };
+  }
+  let closure = { trailingTeam: null, deficit: null, pointsPerMinute: null, estimatedMinutesToTie: null, status: 'unavailable' };
+  if (rows.length >= 2 && latest && home !== null && away !== null) {
+    const prior = [...rows].reverse().find(row => row.elapsedMinutes < latest.elapsedMinutes); const span = prior ? latest.elapsedMinutes - prior.elapsedMinutes : 0;
+    const priorDeficit = prior ? Math.abs(prior.homeScore - prior.awayScore) : null; const currentDeficit = Math.abs(home - away);
+    const trailingTeam = home === away ? null : home < away ? 'home' : 'away';
+    const priorTrailing = prior ? (prior.homeScore < prior.awayScore ? 'home' : prior.homeScore > prior.awayScore ? 'away' : null) : null;
+    const closureRate = prior && trailingTeam && priorTrailing === trailingTeam && span > 0 ? (priorDeficit - currentDeficit) / span : null;
+    const eta = closureRate > 0 ? currentDeficit / closureRate : null;
+    closure = { trailingTeam, deficit: currentDeficit, pointsPerMinute: closureRate === null ? null : round(closureRate), estimatedMinutesToTie: eta === null ? null : round(eta), status: closureRate > 0 && Number.isFinite(Number(remainingMinutes)) && eta <= Number(remainingMinutes) ? 'closing_at_observed_rate' : closureRate > 0 ? 'closing_but_time_unfavorable_or_unknown' : closureRate !== null ? 'not_closing' : 'insufficient_observations', observedIntervalMinutes: span || null };
+  }
+  const previous = rows.length >= 2 ? rows.at(-2) : null;
+  const drought = previous && latest ? { homeObservedScorelessMinutes: latest.homeScore === previous.homeScore ? round(latest.elapsedMinutes - previous.elapsedMinutes) : 0, awayObservedScorelessMinutes: latest.awayScore === previous.awayScore ? round(latest.elapsedMinutes - previous.elapsedMinutes) : 0, note: 'Scoreless duration is bounded by persisted snapshots, not exact play-by-play event timing.' } : { homeObservedScorelessMinutes: null, awayObservedScorelessMinutes: null, note: 'At least two score snapshots are required.' };
+  return { elapsedMinutes: elapsed, fullGame: { home: round(full.home), away: round(full.away), combined: round(full.combined) }, rolling, differential: { homeMinusAway: full.home !== null && full.away !== null ? round(full.home - full.away) : null, recentHomeMinusAway: rolling[5].home !== null && rolling[5].away !== null ? round(rolling[5].home - rolling[5].away) : null }, deficitClosure: closure, scoringDrought: drought, snapshotCount: rows.length, limitations: ['Rolling PPM is calculated only when observed snapshots span the requested window.', 'PPM is a scoring-rate measure, not possession-adjusted efficiency.', 'A rising PPM or positive deficit-closure rate is a signal, not proof that a comeback will occur.'] };
+}
 export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine = null }) {
   const cfg = REGULATION[game?.sport];
   const home = score(game?.homeTeam?.score);
@@ -149,6 +183,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
     : null;
   const projectionDiffFromLine = activeLine !== null && currentTotal !== null && !overtime ? currentTotal - activeLine : null;
   const trend = scoringTrend(snapshots);
+  const teamPpm = buildTeamPpmIntelligence({ homeScore: home, awayScore: away, elapsedMinutes: elapsed, remainingMinutes: remaining, snapshots });
 
   return {
     status: game?.status || 'unknown', sport: game?.sport || null,
@@ -175,6 +210,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
       awayDefensePointsSaved: home !== null && expectedHomeAtNow !== null ? expectedHomeAtNow - home : null
     },
     scoringTrend: trend,
+    teamPpm,
     snapshotCount: Array.isArray(snapshots) ? snapshots.length : 0,
     statisticallyAdjustedProjection: null,
     projectionType: complete ? 'completed_actual_score' : overtime ? 'regulation_pace_projection_unavailable_during_overtime' : 'simple_regulation_pace_extrapolation',
