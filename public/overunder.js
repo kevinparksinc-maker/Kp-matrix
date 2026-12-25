@@ -1,3 +1,4 @@
+import { buildPlayerRateLadder } from './player-rate.js';
 (() => {
   const $ = id => document.getElementById(id);
   if (!$('over-under')) return;
@@ -660,6 +661,32 @@
       insightEl.innerHTML = '';
       insightEl.hidden = true;
     }
+  }
+
+
+  function updatePlayerRateLab() {
+    const output = $('ou-player-rate-output');
+    if (!output) return;
+    const result = buildPlayerRateLadder({
+      line: $('ou-player-line').value,
+      expectedMinutes: $('ou-player-minutes').value,
+      pointsScored: $('ou-player-scored').value,
+      minutesPlayed: $('ou-player-played').value
+    });
+    if (!result.available) {
+      output.textContent = 'Enter a positive points line and expected minutes. For a live player, add points scored and minutes played.';
+      return;
+    }
+    const player = $('ou-player-name').value.trim();
+    const title = player ? `${esc(player)} · ` : '';
+    const live = result.pointsScored !== null;
+    const required = result.requiredPPM === null ? '—' : result.requiredPPM.toFixed(2);
+    const current = result.currentPPM === null ? '—' : result.currentPPM.toFixed(2);
+    output.innerHTML = `<div><strong>${title}Required rate: ${required} PPM</strong> · ${live ? `Current rate: ${current} PPM · ${result.pointsRemaining.toFixed(1)} points needed in ${result.remainingMinutes.toFixed(1)} expected minutes` : `Line: ${result.line} points in ${result.expectedMinutes} expected minutes`}</div>
+      <div class="ou-player-rate-grid">${result.scenarios.map(row => `<div class="ou-metric"><span>${row.rate.toFixed(1)} PPM</span><strong>${row.projectedPoints.toFixed(1)}</strong><small>${row.differenceFromLine >= 0 ? '+' : ''}${row.differenceFromLine.toFixed(1)} vs line</small></div>`).join('')}</div>`;
+  }
+  for (const id of ['ou-player-name', 'ou-player-line', 'ou-player-minutes', 'ou-player-scored', 'ou-player-played']) {
+    $(id)?.addEventListener('input', updatePlayerRateLab);
   }
 
   $('ou-date').value = localIsoDate();
