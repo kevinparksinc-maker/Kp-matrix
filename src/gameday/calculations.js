@@ -31,9 +31,9 @@ export function evaluateOverUnder({ awayScore, homeScore, elapsedMinutes, regula
   const remaining = reg !== null && elapsed !== null ? Math.max(0, reg - elapsed) : null;
 
   const canPace = !overtime && elapsed !== null && elapsed > 0 && combined !== null && reg !== null;
-  const currentPPM = canPace ? combined / elapsed : null;
-  const awayPPM = canPace && away !== null ? away / elapsed : null;
-  const homePPM = canPace && home !== null ? home / elapsed : null;
+  const currentPPM = canPace ? pointsPerMinute(combined, elapsed) : null;
+  const awayPPM = canPace ? pointsPerMinute(away, elapsed) : null;
+  const homePPM = canPace ? pointsPerMinute(home, elapsed) : null;
   const paceProjection = status === 'final'
     ? combined
     : canPace
@@ -113,6 +113,13 @@ function score(value) {
   return n !== null && n >= 0 ? n : null;
 }
 
+/** Team scoring rate: points scored divided by elapsed regulation minutes. */
+export function pointsPerMinute(points, elapsedMinutes) {
+  const parsedPoints = score(points);
+  const minutes = numeric(elapsedMinutes);
+  return parsedPoints !== null && minutes !== null && minutes > 0 ? parsedPoints / minutes : null;
+}
+
 export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine = null }) {
   const cfg = REGULATION[game?.sport];
   const home = score(game?.homeTeam?.score);
@@ -149,6 +156,11 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
     : null;
   const projectionDiffFromLine = activeLine !== null && currentTotal !== null && !overtime ? currentTotal - activeLine : null;
   const trend = scoringTrend(snapshots);
+  // Regulation-only team rates; suppress them in overtime because elapsed regulation
+  // time is capped while the score may continue increasing.
+  const teamPointsPerMinute = !overtime && elapsed !== null && elapsed > 0
+    ? { home: pointsPerMinute(home, elapsed), away: pointsPerMinute(away, elapsed), combined: pointsPerMinute(combined, elapsed) }
+    : { home: null, away: null, combined: null };
 
   return {
     status: game?.status || 'unknown', sport: game?.sport || null,
@@ -157,6 +169,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
     elapsedRegulationMinutes: elapsed,
     remainingRegulationMinutes: remaining,
     actualScoringPace: !overtime && elapsed !== null && elapsed > 0 && combined !== null ? combined / elapsed : null,
+    teamPointsPerMinute,
     pregameProjectedScoringPace: pregamePace,
     pointsRemainingToPregameTotal: pointsRemainingTotal,
     requiredRemainingPace,
