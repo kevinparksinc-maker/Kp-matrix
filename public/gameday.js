@@ -669,8 +669,9 @@ function renderIntelligence(payload) {
   const trend = intel.scoringTrend || {};
   const unit = paceUnit(payload.sport || game.sport);
   const elapsed = intel.elapsedRegulationMinutes;
-  const awayPace = hasNumber(actual.away) && hasNumber(elapsed) && Number(elapsed) > 0 ? Number(actual.away) / Number(elapsed) : null;
-  const homePace = hasNumber(actual.home) && hasNumber(elapsed) && Number(elapsed) > 0 ? Number(actual.home) / Number(elapsed) : null;
+  const teamPpm = intel.teamPointsPerMinute || {};
+  const awayPace = hasNumber(teamPpm.away) ? Number(teamPpm.away) : null;
+  const homePace = hasNumber(teamPpm.home) ? Number(teamPpm.home) : null;
   const resolved = resolveGameLine(game);
   const activeLineValue = hasNumber(resolved.line) ? resolved.line : (hasNumber(intel.sportsbookLine) ? Number(intel.sportsbookLine) : null);
   const activeLineSource = hasNumber(resolved.line) ? resolved.source : (hasNumber(intel.sportsbookLine) ? 'Sportsbook' : null);
