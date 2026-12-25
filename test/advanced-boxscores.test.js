@@ -45,6 +45,6 @@ test('positional summaries group only declared primary positions', () => {
 test('positional summaries exclude same-day and future player records', () => {
  const rows = [{gameDate:'2026-12-02',completed:true,playerId:'1',position:'C',points:20},{gameDate:'2026-12-03',completed:true,playerId:'2',position:'C',points:40}];
  const result = summarizePositionalScoring(rows, { asOfDate: '2026-12-03' });
- assert.equal(result.windows.season.eligiblePlayerGames, 1);
+ assert.equal(result.windows.season.playerGameSamples, 1);
  assert.equal(result.windows.season.positions.center.points.average, 20);
 });
