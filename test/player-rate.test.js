@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGameRateLadder } from '../public/player-rate.js';
+import { buildGameRateLadder } from '../public/game-rate-ladder.js';
 
 test('international basketball rate ladder projects game totals over 40 regulation minutes', () => {
   const result = buildGameRateLadder({ line: 165.5, regulationMinutes: 40 });
