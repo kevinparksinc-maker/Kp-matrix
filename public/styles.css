@@ -456,3 +456,11 @@ body.rn-paged-mode .shell{padding-top:16px}
 }
 .gameday-smart-empty{display:grid;gap:10px}
 .gameday-smart-empty-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+
+
+/* Transparent game-total points-per-minute scenario ladder */
+.ou-player-rate { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--line, #334155); border-radius: 14px; }
+.ou-player-rate .section-heading { margin-bottom: .75rem; }
+.ou-player-rate-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin-top: .85rem; }
+.ou-player-rate-grid .ou-metric { min-width: 0; }
+@media (max-width: 760px) { .ou-player-rate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
