@@ -6,7 +6,7 @@ const finite = value => value !== null && value !== undefined && value !== '' &&
 const numeric = value => finite(value) ? Number(value) : null;
 const round = value => finite(value) ? Math.round(Number(value) * 100) / 100 : null;
 const average = values => values.length ? round(values.reduce((sum, value) => sum + value, 0) / values.length) : null;
-const validDate = value => typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 function eligibleGames(rows, asOfDate) {
   if (!validDate(asOfDate)) throw new TypeError('asOfDate must be YYYY-MM-DD.');
