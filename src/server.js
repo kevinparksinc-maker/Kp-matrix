@@ -23,6 +23,7 @@ import { evaluateForecasts } from './gameday/calculations.js';
 import { gameDayStatus, getGameDay, getGameDetail, loadPersistedLiveContext, lockGameForecast, persistPublicBoardGames, setGameDayStoreReady } from './gameday/service.js';
 import { aiReportsForAnalysis, analysisPacket, appendChatMessage, boxScoresForGame, createChatThread, createExperiment, deleteChatThread, ensureGameDaySchema, getChatThread, getChatUsageSummary, getExperimentById, getStoredLeagueConfigs, injurySnapshotsForGame, listChatThreads, listExperiments, listLockedForecasts, marketLinesForGame, recordChatUsage, recordExperimentEvaluation, recordForecastClosingAddendum, saveAiReport, saveAnalysisPacket, saveInjurySnapshots, saveMarketLines, saveTeamBoxScores, storageBackend, teamBoxScoresForAsOf, togglePinChatMessage, updateChatThreadMeta, validationRows } from './gameday/store.js';
 import { Ledger } from './ledger.js';
+import { buildGameIntelligence } from './intelligence/game-intelligence.js';
 
 const populationLedger = new Ledger(process.env.POPULATION_LEDGER_PATH || './data/population-ledger.json', populationStudy);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -485,6 +486,27 @@ const server = http.createServer(async (req, res) => {
           catch (error) { persistence = { status: 'unavailable', error: error.message }; }
         }
         return send(res, 200, { ...result, persistence });
+      }
+      if (req.method === 'GET' && url.pathname === '/api/game-intelligence') {
+        const calculationId = url.searchParams.get('calculationId') || '';
+        const rawLine = url.searchParams.get('totalLine');
+        let totalLine = null;
+        if (rawLine !== null && rawLine !== '') {
+          totalLine = Number(rawLine);
+          if (!Number.isFinite(totalLine) || totalLine <= 0 || totalLine > 500) {
+            throw Object.assign(new Error('Total line must be a positive number up to 500.'), { status: 400 });
+          }
+        }
+        const entry = calculations.get(calculationId);
+        if (!entry || Date.now() - entry.savedAt > 7200000) {
+          throw Object.assign(new Error('Calculation expired. Recalculate the matchup.'), { status: 404 });
+        }
+        const windowId = url.searchParams.get('window') || 'season';
+        if (!['season', 'last5', 'last3'].includes(windowId)) {
+          throw Object.assign(new Error('Window must be season, last5, or last3.'), { status: 400 });
+        }
+        const monteCarlo = entry.result.windows?.[windowId]?.monteCarlo;
+        return send(res, 200, buildGameIntelligence(monteCarlo, { totalLine }));
       }
       if (req.method === 'POST' && url.pathname === '/api/boxscores/ingest') {
         if (!gameDayStatus().persistence.ready) throw Object.assign(new Error('Game Day database storage is not ready.'), { status: 503 });
