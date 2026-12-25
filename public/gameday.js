@@ -716,6 +716,7 @@ function renderIntelligence(payload) {
     <button id="live-ou-clear" class="button secondary" type="button">${activeLineSource === 'Custom' ? 'Reset to Sportsbook' : 'Clear'}</button>
   </form>
   <div class="formula-note">Simple regulation pace = (current combined score ÷ elapsed regulation minutes) × regulation minutes. Required PPM = (Over/Under line − current score) ÷ remaining minutes. Neither formula is statistically adjusted. Acceleration requires at least 3 persisted snapshots (2 spaced intervals ≥ 2.0 game minutes).</div>
+  <div class="controls"><button id="live-ai-interpret" class="button" type="button">Run 2027 AI Game Interpretation</button><span class="fine">Uses the observed score, clock, PPM and snapshot evidence shown below.</span></div>
   <div class="detail-stats-grid">${rows.join('')}</div><section class="sos-detail-box"><h4>Live Comeback Radar · observed scoring rates</h4><p class="fine">${escapeHtml(intel.teamPpm?.deficitClosure?.status || 'Insufficient observed snapshots')} · trailing side: ${escapeHtml(intel.teamPpm?.deficitClosure?.trailingTeam || 'not established')} · deficit: ${escapeHtml(intel.teamPpm?.deficitClosure?.deficit ?? '—')} points. This is a rate-based scenario, not a win probability.</p><div class="table-wrap"><table style="min-width:0"><thead><tr><th>Rate window</th><th>${escapeHtml(game.awayTeam?.name || 'Away')}</th><th>${escapeHtml(game.homeTeam?.name || 'Home')}</th><th>Combined</th><th>Observed minutes</th></tr></thead><tbody>${[2,3,5].map(w => { const r = intel.teamPpm?.rolling?.[w] || {}; return '<tr><td>' + w + 'm</td><td>' + (hasNumber(r.away) ? twoDecimals(r.away) : '—') + '</td><td>' + (hasNumber(r.home) ? twoDecimals(r.home) : '—') + '</td><td>' + (hasNumber(r.combined) ? twoDecimals(r.combined) : '—') + '</td><td>' + (hasNumber(r.observedMinutes) ? oneDecimal(r.observedMinutes) : '—') + '</td></tr>'; }).join('')}</tbody></table></div><p class="fine">Scoreless intervals: away ${escapeHtml(intel.teamPpm?.scoringDrought?.awayObservedScorelessMinutes ?? '—')}m · home ${escapeHtml(intel.teamPpm?.scoringDrought?.homeObservedScorelessMinutes ?? '—')}m. ${escapeHtml(intel.teamPpm?.scoringDrought?.note || '')}</p></section>${renderPeriodScores(game.scoreByPeriod, game)}<h4>Progression: observed versus expected</h4>${progressionChart(payload.progression, target)}<h4>Persisted snapshots (available after game completion)</h4>${renderSnapshotsTable(payload.progression)}<ul class="live-note-list">${notes}</ul><p class="fine">Game ${escapeHtml(game.id)} · source ${escapeHtml(sourceName)} · actual score ${escapeHtml(actual.away ?? 'unavailable')} away / ${escapeHtml(actual.home ?? 'unavailable')} home. No causal explanation is inferred from the trend.</p>`;
   $('live-intelligence-empty').hidden = true;
   $('live-line-form')?.addEventListener('submit', event => {
@@ -724,6 +725,38 @@ function renderIntelligence(payload) {
     const store = lineStore();
     if (store) store.setCustomLine(game, val || null);
     else void openGame(game.id, { userInitiated: false, silent: true });
+  });
+  $('live-ai-interpret')?.addEventListener('click', () => {
+    const ppm = intel.teamPpm || {};
+    const rolling = ppm.rolling || {};
+    const closure = ppm.deficitClosure || {};
+    const awayName = game.awayTeam?.name || 'Away team';
+    const homeName = game.homeTeam?.name || 'Home team';
+    const prompt = [
+      'Act as the Stat Matrix 2027 live basketball analyst. Produce a detailed, evidence-grounded interpretation, not a betting guarantee and not private chain-of-thought.',
+      'Explain the observable game state, both teams\' scoring rates, combined PPM, recent rolling PPM, PPM differential, scoring drought evidence, deficit-closure rate, estimated tie time if available, remaining game time, and the live total projection versus the selected line.',
+      'Separate VERIFIED OBSERVATIONS, CALCULATED MEASUREMENTS, CONDITIONAL SCENARIOS, and UNKNOWN / MISSING DATA. Show the formulas and arithmetic behind important derived values. Identify evidence supporting and contradicting a comeback. Explain what would need to continue or change for the trailing team to catch up.',
+      'Do not invent possessions, play-by-play events, injuries, foul context, player availability, odds, or probabilities. Do not call a rate extrapolation a calibrated win probability. If snapshots are too sparse for a rolling window, say so.',
+      'Game: ' + awayName + ' ' + String(actual.away ?? 'unavailable') + ' at ' + homeName + ' ' + String(actual.home ?? 'unavailable') + '.',
+      'State: ' + String(game.statusText || game.status) + '; period/clock: ' + periodText(game) + '; elapsed regulation minutes: ' + String(elapsed ?? 'unavailable') + '; remaining regulation minutes: ' + String(intel.remainingRegulationMinutes ?? 'unavailable') + '.',
+      'Full-game PPM: away ' + String(ppm.fullGame?.away ?? 'unavailable') + ', home ' + String(ppm.fullGame?.home ?? 'unavailable') + ', combined ' + String(ppm.fullGame?.combined ?? 'unavailable') + '.',
+      'Rolling 2-minute PPM: ' + JSON.stringify(rolling[2] || null) + '. Rolling 3-minute PPM: ' + JSON.stringify(rolling[3] || null) + '. Rolling 5-minute PPM: ' + JSON.stringify(rolling[5] || null) + '.',
+      'PPM differential: ' + JSON.stringify(ppm.differential || null) + '. Deficit closure: ' + JSON.stringify(closure) + '. Scoring drought: ' + JSON.stringify(ppm.scoringDrought || null) + '.',
+      'Simple pace projected final: ' + JSON.stringify(projected) + '. Selected total line: ' + String(activeLineValue ?? 'not set') + '. Observed snapshots: ' + String(payload.progression?.length || 0) + '.',
+      'Finish with a plain-language read, the strongest supporting evidence, the strongest counter-signal, and the key data limitation.'
+    ].join('\n');
+    const leagueId = game.sport === 'basketball' ? 'ncaa_m' : game.sport === 'wcb' ? 'ncaa_w' : game.sport;
+    window.dispatchEvent(new CustomEvent('rawnumbers:open-chat', {
+      detail: {
+        leagueId,
+        gameId: game.rawId || game.id || null,
+        sport: game.sport || null,
+        teams: { A: awayName, B: homeName },
+        overUnder: { combined: actual.combined, currentPPM: intel.actualScoringPace, projectedFinal: projected.total, line: activeLineValue },
+        prompt,
+        autoSend: true
+      }
+    }));
   });
   $('live-ou-clear')?.addEventListener('click', () => {
     const store = lineStore();
