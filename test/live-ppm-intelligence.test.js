@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildTeamPpmIntelligence } from "../src/gameday/calculations.js";
+import { buildTeamPpmIntelligence, liveSnapshotCheckpoint } from "../src/gameday/calculations.js";
 
 test("calculates separate team PPM and combined PPM from game-clock minutes", () => {
   const result = buildTeamPpmIntelligence({
@@ -46,4 +46,15 @@ test("does not turn missing scores into zero-point observations", () => {
   assert.equal(result.fullGame.away, null);
   assert.equal(result.snapshotCount, 0);
   assert.equal(result.deficitClosure.status, "unavailable");
+});
+
+test("creates throttled live snapshots between regular five-minute checkpoints", () => {
+  const game = { sport: "nba", status: "live", period: 3, clockSeconds: 360 };
+  const first = liveSnapshotCheckpoint(game, 1_000_000);
+  const sameBucket = liveSnapshotCheckpoint(game, 1_000_025);
+  const nextBucket = liveSnapshotCheckpoint(game, 1_000_035);
+  assert.equal(first.key, sameBucket.key);
+  assert.notEqual(first.key, nextBucket.key);
+  assert.equal(first.observedElapsedMinutes, 30);
+  assert.equal(liveSnapshotCheckpoint({ ...game, status: "final" }, 1_000_000), null);
 });
