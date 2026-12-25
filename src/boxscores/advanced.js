@@ -48,8 +48,21 @@ function summarizePositions(rows) {
     return [role, { points: metric('points'), rebounds: metric('rebounds'), assists: metric('assists'), threePointersMade: metric('threePointersMade'), minutes: metric('minutes'), playerGameSamples: players.length, distinctPlayers: new Set(players.map(player => String(player.playerId || '')).filter(Boolean)).size }];
   }));
 }
+function latestGameWindow(rows, limit) {
+  const gameKeys = [];
+  const seen = new Set();
+  for (const row of rows) {
+    const key = String(row.gameId || row.gameDate);
+    if (!seen.has(key)) { seen.add(key); gameKeys.push(key); }
+  }
+  const selected = new Set(gameKeys.slice(0, limit));
+  return rows.filter(row => selected.has(String(row.gameId || row.gameDate)));
+}
 export function summarizePositionalScoring(rows, { asOfDate } = {}) {
   if (!validDate(asOfDate)) throw new TypeError('asOfDate must be YYYY-MM-DD.');
   const eligible = (Array.isArray(rows) ? rows : []).filter(row => row?.completed === true && validDate(row.gameDate) && row.gameDate < asOfDate).sort((a, b) => b.gameDate.localeCompare(a.gameDate));
-  return { asOfDate, windows: { season: { eligiblePlayerGames: eligible.length, positions: summarizePositions(eligible) }, last5: { eligiblePlayerGames: eligible.slice(0, 5).length, positions: summarizePositions(eligible.slice(0, 5)) }, last10: { eligiblePlayerGames: eligible.slice(0, 10).length, positions: summarizePositions(eligible.slice(0, 10)) } }, note: 'Position groups use provider-declared primary positions. Hybrid or unknown positions are omitted until a verified role mapping is available.' };
+  const last5 = latestGameWindow(eligible, 5);
+  const last10 = latestGameWindow(eligible, 10);
+  const pack = selected => ({ eligibleGames: new Set(selected.map(row => String(row.gameId || row.gameDate))).size, playerGameSamples: selected.length, positions: summarizePositions(selected) });
+  return { asOfDate, windows: { season: pack(eligible), last5: pack(last5), last10: pack(last10) }, note: 'Position groups use provider-declared primary positions. Hybrid or unknown positions are omitted until a verified role mapping is available.' };
 }
