@@ -137,8 +137,8 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
   const activeLine = parsedLine !== null && parsedLine > 0 ? parsedLine : null;
   const referenceTotal = activeLine ?? targetTotal;
   const liveProjectionAllowed = !complete && !overtime && elapsed !== null && elapsed > 0 && home !== null && away !== null;
-  const paceHome = liveProjectionAllowed ? home / elapsed : null;
-  const paceAway = liveProjectionAllowed ? away / elapsed : null;
+  const paceHome = liveProjectionAllowed ? pointsPerMinute(home, elapsed) : null;
+  const paceAway = liveProjectionAllowed ? pointsPerMinute(away, elapsed) : null;
   const projectedHome = liveProjectionAllowed ? paceHome * cfg.minutes : complete ? home : null;
   const projectedAway = liveProjectionAllowed ? paceAway * cfg.minutes : complete ? away : null;
   const currentTotal = projectedHome !== null && projectedAway !== null ? projectedHome + projectedAway : null;
@@ -168,7 +168,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
     actual: { home, away, combined },
     elapsedRegulationMinutes: elapsed,
     remainingRegulationMinutes: remaining,
-    actualScoringPace: !overtime && elapsed !== null && elapsed > 0 && combined !== null ? combined / elapsed : null,
+    actualScoringPace: !overtime ? pointsPerMinute(combined, elapsed) : null,
     teamPointsPerMinute,
     pregameProjectedScoringPace: pregamePace,
     pointsRemainingToPregameTotal: pointsRemainingTotal,
