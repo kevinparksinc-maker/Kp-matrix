@@ -14,9 +14,11 @@ This repository is the complete current source export of the working Manus appli
 | NCAA women's basketball, EuroLeague, EuroCup, KBL, B.League box-score and Over/Under support | Implemented in the league-specific Stage 2 paths | Official public league adapters; coverage varies by endpoint |
 | NFL and NHL Game Day scoreboard pathways | Implemented where the configured provider or public scoreboard supplies the event | Detailed licensed provider features require authorization |
 | Positional matchup intelligence | Implemented as an additive football context layer | Team-game aggregate proxies are scored; player participation/coverage data remain explicitly unavailable when not supplied |
+| Loss-pattern and shared-opponent analysis | Implemented as an additive matchup evidence layer | Compares each team's losses with its wins and surfaces shared-opponent margins; raw comparisons are not schedule-adjusted |
+| Game-total PPM scenario ladder | Implemented in the Over/Under Hub | Required combined points/minute and 3.0 / 3.5 / 4.0 / 4.5 PPM total projections for 40-minute and 48-minute games |
 | Tennis matchup matrix | **Not implemented in this source version** | No tennis provider, schema, sport-specific metrics, or calculation route is included; do not enable it by assuming football/basketball formulas apply |
 
-The main opposing-stat-50-50 baseline remains separate from reconstruction, SOS/OSOS/DSOS, simulations, Gemini reasoning, and positional context. Missing data remains unavailable rather than being converted to zero or invented.
+The main opposing-stat-50-50 baseline remains separate from reconstruction, SOS/OSOS/DSOS, simulations, Gemini reasoning, positional context, and loss-pattern evidence. The Over/Under Hub includes a transparent game-total PPM ladder; these scenarios are descriptive pace calculations, not calibrated probabilities. Missing data remains unavailable rather than being converted to zero or invented.
 
 ## Requirements
 

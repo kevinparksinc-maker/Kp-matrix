@@ -1,3 +1,4 @@
+import { buildGameRateLadder } from './game-rate-ladder.js';
 (() => {
   const $ = id => document.getElementById(id);
   if (!$('over-under')) return;
@@ -660,6 +661,30 @@
       insightEl.innerHTML = '';
       insightEl.hidden = true;
     }
+  }
+
+
+  function updatePlayerRateLab() {
+    const output = $('ou-player-rate-output');
+    if (!output) return;
+    const result = buildGameRateLadder({
+      line: $('ou-player-line').value,
+      regulationMinutes: $('ou-player-minutes').value,
+      currentPoints: $('ou-player-scored').value,
+      elapsedMinutes: $('ou-player-played').value
+    });
+    if (!result.available) {
+      output.textContent = 'Enter a positive game total line, regulation length, current combined points, and valid elapsed minutes.';
+      return;
+    }
+    const matchup = $('ou-player-name').value.trim();
+    const required = result.requiredPPM === null ? '—' : result.requiredPPM.toFixed(2);
+    const current = result.currentPPM === null ? '—' : result.currentPPM.toFixed(2);
+    output.innerHTML = `<div><strong>${matchup ? `${esc(matchup)} · ` : ''}Required pace: ${required} PPM</strong> · Current pace: ${current} PPM · ${result.pointsNeeded.toFixed(1)} points needed in ${result.remainingMinutes.toFixed(1)} minutes</div>
+      <div class="ou-player-rate-grid">${result.scenarios.map(row => `<div class="ou-metric"><span>${row.rate.toFixed(1)} PPM</span><strong>${row.projectedTotal.toFixed(1)}</strong><small>${row.differenceFromLine >= 0 ? '+' : ''}${row.differenceFromLine.toFixed(1)} vs line</small></div>`).join('')}</div>`;
+  }
+  for (const id of ['ou-player-name', 'ou-player-line', 'ou-player-minutes', 'ou-player-scored', 'ou-player-played']) {
+    $(id)?.addEventListener('input', updatePlayerRateLab);
   }
 
   $('ou-date').value = localIsoDate();

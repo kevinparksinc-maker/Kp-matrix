@@ -3,6 +3,7 @@ import { reconstructMatchup } from './reconstruction.js';
 import { FORMULA, projectedStat, round } from './calculator.js';
 import { compareStrengthOfSchedule } from './sos.js';
 import { buildPositionalMatchupIntelligence } from './intelligence/positional-matchup.js';
+import { buildLossPatternIntelligence } from './intelligence/loss-patterns.js';
 
 const WINDOWS = { season: 'Season', last5: 'Last 5', last3: 'Last 3' };
 const number = value => typeof value === 'number' && Number.isFinite(value) ? value : typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
@@ -162,6 +163,7 @@ export function compareTeamGames({ sport, teamA, teamB, retrievedAt = new Date()
       gameCounts: { A: sampleA.length, B: sampleB.length },
       rows,
       categories: categorySummary(rows, { A: teamA.teamName, B: teamB.teamName }),
+      lossPatternIntelligence: buildLossPatternIntelligence({ sport, gamesA: sampleA, gamesB: sampleB, names: { A: teamA.teamName || 'Team A', B: teamB.teamName || 'Team B' } }),
       positionalMatchupIntelligence: buildPositionalMatchupIntelligence({
         sport,
         gamesA: sampleA,
@@ -175,5 +177,5 @@ export function compareTeamGames({ sport, teamA, teamB, retrievedAt = new Date()
       assessment: activeProjection.A !== null && activeProjection.B !== null ? (sport==='basketball'?'reconstructed_scoring_available':'scoring_baseline_available') : 'insufficient_data'
     };
   }
-  return { sport, provider: teamA.provider, league: teamA.league, season: teamA.season, retrievedAt, asOf: cutoff, tempo: asOf ? null : tempo ?? null, behavior: asOf ? null : behavior ?? null, teams: { A: { id: teamA.teamId, name: teamA.teamName }, B: { id: teamB.teamId, name: teamB.teamName } }, opponentStrength: windows.season.opponentStrength, strengthOfSchedule: windows.season.strengthOfSchedule, windows, formula: FORMULA, disclaimer: 'Midpoint matrix is preserved as a comparison. Basketball activeProjection uses reconstructed scoring; missing data are not replaced with zero. Historical replay requires archived rankings and availability timestamps. Category balances are descriptive, not league ratings.' };
+  return { sport, provider: teamA.provider, league: teamA.league, season: teamA.season, retrievedAt, asOf: cutoff, tempo: asOf ? null : tempo ?? null, behavior: asOf ? null : behavior ?? null, teams: { A: { id: teamA.teamId, name: teamA.teamName }, B: { id: teamB.teamId, name: teamB.teamName } }, opponentStrength: windows.season.opponentStrength, strengthOfSchedule: windows.season.strengthOfSchedule, lossPatternIntelligence: windows.season.lossPatternIntelligence, windows, formula: FORMULA, disclaimer: 'Midpoint matrix is preserved as a comparison. Basketball activeProjection uses reconstructed scoring; missing data are not replaced with zero. Historical replay requires archived rankings and availability timestamps. Category balances are descriptive, not league ratings.' };
 }
