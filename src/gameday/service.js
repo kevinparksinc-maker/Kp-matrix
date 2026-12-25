@@ -2,7 +2,7 @@ import { getLiveScoreboard, getLiveGameDetail, liveFeedStatus } from '../provide
 import { getCollegeSchedule, providerStatus as collegeProviderStatus } from '../providers/cfbd.js';
 import { getPublicPregameMarketAndInjuries } from '../providers/espn.js';
 import { mapSportToLeagueId } from '../leagues.js';
-import { basketballCheckpoint, elapsedRegulationMinutes, liveCheckpoint, liveIntelligence } from './calculations.js';
+import { basketballCheckpoint, elapsedRegulationMinutes, liveCheckpoint, liveIntelligence, liveSnapshotCheckpoint } from './calculations.js';
 import { analysisPacket, findLatestGameById, gamesForDate, latestGame, lockPrediction, predictionForGame, predictionsForGames, saveGames, saveInjurySnapshots, saveMarketLines, saveSnapshot, settleFinal, snapshotsForGame, storageBackend } from './store.js';
 
 const REFRESH_SECONDS = () => Math.max(60, Math.min(300, Number(process.env.GAMEDAY_REFRESH_SECONDS || 60)));
@@ -50,7 +50,7 @@ async function persistAndCapture(games) {
   if (save?.storageError) errors.push(save.storageError);
   for (const game of games) {
     if (game.status === 'live' || game.status === 'final') {
-      const checkpoint = basketballCheckpoint(game);
+      const checkpoint = basketballCheckpoint(game) || liveSnapshotCheckpoint(game);
       if (checkpoint) {
         const result = await safeStore(async () => {
           const pregame = await predictionForGame('SportsDataIO', game.id);
@@ -128,7 +128,7 @@ export async function getGameDetail(sport, gameId) {
   const history = snapshots.map(item => {
     const snapGame = item.game || item.payload?.game;
     const home = snapGame?.homeTeam?.score, away = snapGame?.awayTeam?.score;
-    return snapGame ? { elapsedMinutes: elapsedRegulationMinutes(snapGame), combinedScore: home !== null && home !== undefined && away !== null && away !== undefined ? Number(home) + Number(away) : null, capturedAt: item.capturedAt } : null;
+    return snapGame ? { elapsedMinutes: elapsedRegulationMinutes(snapGame), homeScore: home !== null && home !== undefined ? Number(home) : null, awayScore: away !== null && away !== undefined ? Number(away) : null, combinedScore: home !== null && home !== undefined && away !== null && away !== undefined ? Number(home) + Number(away) : null, capturedAt: item.capturedAt } : null;
   }).filter(item => item && Number.isFinite(item.elapsedMinutes) && Number.isFinite(item.combinedScore));
   const pregame = await predictionForGame('SportsDataIO', gameId);
   const intelligence = liveIntelligence({ game, pregame, snapshots: history });
@@ -284,7 +284,7 @@ export async function persistPublicBoardGames(board) {
   for (const game of allGames) {
     game.pregamePrediction = predMap[String(game.id)] || null;
     if (game.status === 'live' || game.status === 'final') {
-      const checkpoint = liveCheckpoint(game);
+      const checkpoint = liveCheckpoint(game) || liveSnapshotCheckpoint(game);
       if (checkpoint) {
         const res = await safeStore(async () => {
           const intel = liveIntelligence({ game, pregame: game.pregamePrediction, sportsbookLine: game.odds?.overUnder ?? null });

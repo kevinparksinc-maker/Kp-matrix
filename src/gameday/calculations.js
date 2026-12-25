@@ -113,6 +113,43 @@ function score(value) {
   return n !== null && n >= 0 ? n : null;
 }
 
+/**
+ * Shared live basketball scoring-rate model. Rolling rates require observed
+ * score snapshots spanning each requested window; no interpolation or invented events.
+ */
+const roundPpm = value => Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+
+export function buildTeamPpmIntelligence({ homeScore, awayScore, elapsedMinutes, remainingMinutes = null, snapshots = [] } = {}) {
+  const isNum = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+  const valid = (snapshots || []).filter(row => row && isNum(row.elapsedMinutes) && isNum(row.homeScore) && isNum(row.awayScore) && Number(row.elapsedMinutes) >= 0 && Number(row.homeScore) >= 0 && Number(row.awayScore) >= 0)
+    .map(row => ({ elapsedMinutes: Number(row.elapsedMinutes), homeScore: Number(row.homeScore), awayScore: Number(row.awayScore) })).sort((a, b) => a.elapsedMinutes - b.elapsedMinutes);
+  if (isNum(elapsedMinutes) && Number(elapsedMinutes) > 0 && isNum(homeScore) && isNum(awayScore)) valid.push({ elapsedMinutes: Number(elapsedMinutes), homeScore: Number(homeScore), awayScore: Number(awayScore) });
+  const byTime = new Map(); for (const row of valid) byTime.set(row.elapsedMinutes, row);
+  const rows = [...byTime.values()].sort((a, b) => a.elapsedMinutes - b.elapsedMinutes);
+  const elapsed = isNum(elapsedMinutes) && Number(elapsedMinutes) > 0 ? Number(elapsedMinutes) : null;
+  const home = isNum(homeScore) ? Number(homeScore) : null;
+  const away = isNum(awayScore) ? Number(awayScore) : null;
+  const full = elapsed !== null && home !== null && away !== null ? { home: home / elapsed, away: away / elapsed, combined: (home + away) / elapsed } : { home: null, away: null, combined: null };
+  const latest = rows.at(-1) || null; const rolling = {};
+  for (const windowMinutes of [2, 3, 5]) {
+    const base = latest ? [...rows].reverse().find(row => latest.elapsedMinutes - row.elapsedMinutes >= windowMinutes - 1e-9) : null;
+    const span = base && latest ? latest.elapsedMinutes - base.elapsedMinutes : null; const usable = Boolean(base && latest && span > 0 && span <= windowMinutes * 1.5);
+    rolling[windowMinutes] = { windowMinutes, observedMinutes: usable ? roundPpm(span) : null, home: usable ? roundPpm((latest.homeScore - base.homeScore) / span) : null, away: usable ? roundPpm((latest.awayScore - base.awayScore) / span) : null, combined: usable ? roundPpm(((latest.homeScore - base.homeScore) + (latest.awayScore - base.awayScore)) / span) : null, source: usable ? 'observed_score_snapshots' : 'insufficient_snapshot_spacing' };
+  }
+  let closure = { trailingTeam: null, deficit: null, pointsPerMinute: null, estimatedMinutesToTie: null, status: 'unavailable' };
+  if (rows.length >= 2 && latest && home !== null && away !== null) {
+    const prior = [...rows].reverse().find(row => row.elapsedMinutes < latest.elapsedMinutes); const span = prior ? latest.elapsedMinutes - prior.elapsedMinutes : 0;
+    const priorDeficit = prior ? Math.abs(prior.homeScore - prior.awayScore) : null; const currentDeficit = Math.abs(home - away);
+    const trailingTeam = home === away ? null : home < away ? 'home' : 'away';
+    const priorTrailing = prior ? (prior.homeScore < prior.awayScore ? 'home' : prior.homeScore > prior.awayScore ? 'away' : null) : null;
+    const closureRate = prior && trailingTeam && priorTrailing === trailingTeam && span > 0 ? (priorDeficit - currentDeficit) / span : null;
+    const eta = closureRate > 0 ? currentDeficit / closureRate : null;
+    closure = { trailingTeam, deficit: currentDeficit, pointsPerMinute: closureRate === null ? null : roundPpm(closureRate), estimatedMinutesToTie: eta === null ? null : roundPpm(eta), status: closureRate > 0 && remainingMinutes !== null && remainingMinutes !== undefined && Number.isFinite(Number(remainingMinutes)) && eta <= Number(remainingMinutes) ? 'closing_at_observed_rate' : closureRate > 0 ? 'closing_but_time_unfavorable_or_unknown' : closureRate !== null ? 'not_closing' : 'insufficient_observations', observedIntervalMinutes: span || null };
+  }
+  const previous = rows.length >= 2 ? rows.at(-2) : null;
+  const drought = previous && latest ? { homeObservedScorelessMinutes: latest.homeScore === previous.homeScore ? roundPpm(latest.elapsedMinutes - previous.elapsedMinutes) : 0, awayObservedScorelessMinutes: latest.awayScore === previous.awayScore ? roundPpm(latest.elapsedMinutes - previous.elapsedMinutes) : 0, note: 'Scoreless duration is bounded by persisted snapshots, not exact play-by-play event timing.' } : { homeObservedScorelessMinutes: null, awayObservedScorelessMinutes: null, note: 'At least two score snapshots are required.' };
+  return { elapsedMinutes: elapsed, fullGame: { home: roundPpm(full.home), away: roundPpm(full.away), combined: roundPpm(full.combined) }, rolling, differential: { homeMinusAway: full.home !== null && full.away !== null ? roundPpm(full.home - full.away) : null, recentHomeMinusAway: rolling[5].home !== null && rolling[5].away !== null ? roundPpm(rolling[5].home - rolling[5].away) : null }, deficitClosure: closure, scoringDrought: drought, snapshotCount: rows.length, limitations: ['Rolling PPM is calculated only when observed snapshots span the requested window.', 'PPM is a scoring-rate measure, not possession-adjusted efficiency.', 'A rising PPM or positive deficit-closure rate is a signal, not proof that a comeback will occur.'] };
+}
 export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine = null }) {
   const cfg = REGULATION[game?.sport];
   const home = score(game?.homeTeam?.score);
@@ -149,6 +186,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
     : null;
   const projectionDiffFromLine = activeLine !== null && currentTotal !== null && !overtime ? currentTotal - activeLine : null;
   const trend = scoringTrend(snapshots);
+  const teamPpm = buildTeamPpmIntelligence({ homeScore: home, awayScore: away, elapsedMinutes: elapsed, remainingMinutes: remaining, snapshots });
 
   return {
     status: game?.status || 'unknown', sport: game?.sport || null,
@@ -175,6 +213,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
       awayDefensePointsSaved: home !== null && expectedHomeAtNow !== null ? expectedHomeAtNow - home : null
     },
     scoringTrend: trend,
+    teamPpm,
     snapshotCount: Array.isArray(snapshots) ? snapshots.length : 0,
     statisticallyAdjustedProjection: null,
     projectionType: complete ? 'completed_actual_score' : overtime ? 'regulation_pace_projection_unavailable_during_overtime' : 'simple_regulation_pace_extrapolation',
@@ -238,6 +277,19 @@ export function scoringTrend(snapshots = [], { minIntervalMinutes = MIN_TREND_IN
     priorIntervalMinutes: priorMinutes,
     minIntervalMinutes: minGap
   };
+}
+
+/**
+ * Capture rolling live-score observations between five-minute checkpoints.
+ * The bucket key throttles writes to one snapshot per 30 seconds per game.
+ */
+export function liveSnapshotCheckpoint(game, nowMs = Date.now()) {
+  if (game?.status !== 'live' || !['basketball', 'nba', 'wcb'].includes(game.sport)) return null;
+  const elapsed = elapsedRegulationMinutes(game);
+  if (elapsed === null) return null;
+  const bucket = Math.floor(Number(nowMs) / 30000);
+  if (!Number.isFinite(bucket)) return null;
+  return { key: `live-${bucket}`, targetElapsedMinutes: elapsed, observedElapsedMinutes: elapsed };
 }
 
 export function basketballCheckpoint(game) {
