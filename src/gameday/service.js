@@ -128,7 +128,7 @@ export async function getGameDetail(sport, gameId) {
   const history = snapshots.map(item => {
     const snapGame = item.game || item.payload?.game;
     const home = snapGame?.homeTeam?.score, away = snapGame?.awayTeam?.score;
-    return snapGame ? { elapsedMinutes: elapsedRegulationMinutes(snapGame), combinedScore: home !== null && home !== undefined && away !== null && away !== undefined ? Number(home) + Number(away) : null, capturedAt: item.capturedAt } : null;
+    return snapGame ? { elapsedMinutes: elapsedRegulationMinutes(snapGame), homeScore: home !== null && home !== undefined ? Number(home) : null, awayScore: away !== null && away !== undefined ? Number(away) : null, combinedScore: home !== null && home !== undefined && away !== null && away !== undefined ? Number(home) + Number(away) : null, capturedAt: item.capturedAt } : null;
   }).filter(item => item && Number.isFinite(item.elapsedMinutes) && Number.isFinite(item.combinedScore));
   const pregame = await predictionForGame('SportsDataIO', gameId);
   const intelligence = liveIntelligence({ game, pregame, snapshots: history });
