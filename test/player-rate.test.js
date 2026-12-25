@@ -1,22 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPlayerRateLadder } from '../public/player-rate.js';
+import { buildGameRateLadder } from '../public/player-rate.js';
 
-test('player rate ladder projects 3.0, 3.5, 4.0 and 4.5 PPM over expected minutes', () => {
-  const result = buildPlayerRateLadder({ line: 24.5, expectedMinutes: 30 });
-  assert.equal(result.requiredPPM, 0.82);
-  assert.deepEqual(result.scenarios.map(x => x.projectedPoints), [90, 105, 120, 135]);
-  assert.deepEqual(result.scenarios.map(x => x.differenceFromLine), [65.5, 80.5, 95.5, 110.5]);
+test('international basketball rate ladder projects game totals over 40 regulation minutes', () => {
+  const result = buildGameRateLadder({ line: 165.5, regulationMinutes: 40 });
+  assert.equal(result.requiredPPM, 4.14);
+  assert.deepEqual(result.scenarios.map(x => x.projectedTotal), [120, 140, 160, 180]);
+  assert.deepEqual(result.scenarios.map(x => x.differenceFromLine), [-45.5, -25.5, -5.5, 14.5]);
 });
 
-test('live player ladder works backward from points scored and remaining expected minutes', () => {
-  const result = buildPlayerRateLadder({ line: 24.5, expectedMinutes: 30, pointsScored: 12, minutesPlayed: 18 });
-  assert.equal(result.currentPPM, 0.67);
-  assert.equal(result.requiredPPM, 1.04);
-  assert.deepEqual(result.scenarios.map(x => x.projectedPoints), [48, 54, 60, 66]);
+test('live ladder subtracts current points and elapsed time before projecting the remaining game', () => {
+  const result = buildGameRateLadder({ line: 165.5, regulationMinutes: 40, currentPoints: 82, elapsedMinutes: 20 });
+  assert.equal(result.currentPPM, 4.1);
+  assert.equal(result.requiredPPM, 4.18);
+  assert.deepEqual(result.scenarios.map(x => x.projectedTotal), [142, 152, 162, 172]);
 });
 
-test('missing or impossible inputs abstain instead of manufacturing projections', () => {
-  assert.equal(buildPlayerRateLadder({ line: 20, expectedMinutes: null }).available, false);
-  assert.equal(buildPlayerRateLadder({ line: 20, expectedMinutes: 25, minutesPlayed: 26 }).available, false);
+test('NBA regulation length and invalid inputs are handled without invented values', () => {
+  assert.equal(buildGameRateLadder({ line: 224.5, regulationMinutes: 48 }).requiredPPM, 4.68);
+  assert.equal(buildGameRateLadder({ line: 160, regulationMinutes: 40, elapsedMinutes: 41 }).available, false);
 });
