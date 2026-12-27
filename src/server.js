@@ -21,6 +21,7 @@ import { getAllOverUnderBoard } from './providers/international.js';
 import { getLeagueConfigById, listLeagueConfigs } from './leagues.js';
 import { evaluateForecasts } from './gameday/calculations.js';
 import { gameDayStatus, getGameDay, getGameDetail, loadPersistedLiveContext, lockGameForecast, persistPublicBoardGames, setGameDayStoreReady } from './gameday/service.js';
+import { getQuarterRadar, startQuarterRadar } from './gameday/quarter-radar.js';
 import { aiReportsForAnalysis, analysisPacket, appendChatMessage, boxScoresForGame, createChatThread, createExperiment, deleteChatThread, ensureGameDaySchema, getChatThread, getChatUsageSummary, getExperimentById, getStoredLeagueConfigs, injurySnapshotsForGame, listChatThreads, listExperiments, listLockedForecasts, marketLinesForGame, recordChatUsage, recordExperimentEvaluation, recordForecastClosingAddendum, saveAiReport, saveAnalysisPacket, saveInjurySnapshots, saveMarketLines, saveTeamBoxScores, storageBackend, teamBoxScoresForAsOf, togglePinChatMessage, updateChatThreadMeta, validationRows } from './gameday/store.js';
 import { Ledger } from './ledger.js';
 
@@ -205,6 +206,7 @@ const server = http.createServer(async (req, res) => {
         });
       }
       if (req.method === 'GET' && url.pathname === '/api/gameday/status') return send(res, 200, { ...gameDayStatus(), publicFeed: publicFeedStatus() });
+      if (req.method === 'GET' && url.pathname === '/api/quarter-radar') return send(res, 200, await getQuarterRadar());
       if (req.method === 'GET' && url.pathname === '/api/sos') {
         const sport = url.searchParams.get('sport') || 'basketball';
         if (!['basketball', 'football', 'nfl', 'nba'].includes(sport)) {
@@ -772,6 +774,8 @@ async function start() {
     await ensureGameDaySchema();
     setGameDayStoreReady(true);
     console.log(`Game Day durable storage ready (backend: ${storageBackend()}).`);
+    startQuarterRadar();
+    console.log('NBA Quarter Radar background monitor started.');
   } catch (error) {
     setGameDayStoreReady(false);
     console.warn(`Game Day database unavailable (${error?.code || error?.message || 'startup-error'}); application will serve explicit storage-unavailable states.`);
