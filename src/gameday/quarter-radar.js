@@ -41,7 +41,7 @@ function quarterRows(game) {
       if (game.status === 'final') return true;
       return game.status === 'live' && Number.isInteger(currentPeriod) && period < currentPeriod;
     })
-    .filter(row => Number.isFinite(Number(row.home)) && Number.isFinite(Number(row.away)))
+    .filter(row => row.home !== null && row.home !== undefined && row.away !== null && row.away !== undefined && Number.isFinite(Number(row.home)) && Number.isFinite(Number(row.away)))
     .map(row => ({
       gameId: String(game.id),
       game: game.name || `${game.awayTeam?.name || 'Away'} at ${game.homeTeam?.name || 'Home'}`,
