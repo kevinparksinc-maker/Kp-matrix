@@ -136,7 +136,7 @@ async function backfillRecentGames() {
     // A short historical seed gives the quarter baselines a real sample instead
     // of inventing fixed point cutoffs. Each date is isolated so one feed error
     // does not prevent the remaining dates from being collected.
-    const dates = Array.from({ length: BACKFILL_DAYS }, (_, index) => dateOffset(today, index - BACKFILL_DAYS + 1));
+    const dates = Array.from({ length: BACKFILL_DAYS }, (_, index) => dateOffset(today, index - BACKFILL_DAYS));
     for (const date of dates) {
       try { await fetchAndStoreDate(date); } catch (error) {
         lastPollError = `Historical seed ${date}: ${error.message}`;
@@ -168,9 +168,9 @@ export async function pollQuarterRadar() {
 
 export function startQuarterRadar() {
   if (pollTimer) return;
-  void backfillRecentGames().then(() => pollQuarterRadar()).catch(error => {
-    lastPollError = error.message;
-  });
+  // Poll today's slate immediately; historical seeding runs alongside it.
+  void pollQuarterRadar().catch(error => { lastPollError = error.message; });
+  void backfillRecentGames().catch(error => { lastPollError = error.message; });
   pollTimer = setInterval(() => {
     void pollQuarterRadar().catch(error => { lastPollError = error.message; });
   }, POLL_MS);
