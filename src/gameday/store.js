@@ -529,6 +529,22 @@ export async function gamesForDate(sport, date) {
   return rows.map(row => ({ ...fromJson(row.payload), retrievedAt: toIsoDate(row.retrieved_at) }));
 }
 
+export async function getQuarterRadarGames(days = 60) {
+  const windowDays = Math.max(7, Math.min(120, Number(days) || 60));
+  const since = new Date(Date.now() - windowDays * 86400000).toISOString().slice(0, 10);
+  if (activeBackend === 'mysql') {
+    const [rows] = await mysqlPool().execute(
+      "SELECT payload,retrieved_at FROM rn_gameday_games WHERE provider='ESPN Public Scoreboard' AND sport='nba' AND game_date>=? ORDER BY starts_at,provider_game_id",
+      [since]
+    );
+    return rows.map(row => ({ ...fromJson(row.payload), retrievedAt: new Date(row.retrieved_at).toISOString() }));
+  }
+  const rows = getSqlite().prepare(
+    "SELECT payload,retrieved_at FROM rn_gameday_games WHERE provider='ESPN Public Scoreboard' AND sport='nba' AND game_date>=? ORDER BY starts_at,provider_game_id"
+  ).all(since);
+  return rows.map(row => ({ ...fromJson(row.payload), retrievedAt: toIsoDate(row.retrieved_at) }));
+}
+
 export async function latestGame(provider, gameId) {
   if (activeBackend === 'mysql') {
     const [rows] = await mysqlPool().execute('SELECT payload FROM rn_gameday_games WHERE provider=? AND provider_game_id=? LIMIT 1', [provider, String(gameId)]);
