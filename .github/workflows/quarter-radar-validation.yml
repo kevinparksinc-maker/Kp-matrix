@@ -1,0 +1,27 @@
+name: Quarter Radar Validation
+
+on:
+  push:
+    branches:
+      - feature/quarter-anomaly-radar
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Run test suite
+        run: npm test
+      - name: Run repository checks
+        run: npm run lint
