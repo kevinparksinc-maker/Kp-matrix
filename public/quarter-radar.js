@@ -48,8 +48,9 @@
     const state = data.baselineReady
       ? 'Baseline ready for all four quarters.'
       : `Building baseline. Flags appear once each quarter has enough prior samples. ${samples}.`;
+    const seeding = data.backfillRunning ? ' Historical seed is still loading.' : '';
     const warning = data.lastPollError ? ` Monitor issue: ${data.lastPollError}` : '';
-    $('quarter-radar-status').textContent = `${data.monitoring ? 'Background monitor active.' : 'Background monitor unavailable.'} ${state} ${freshness}${warning}`;
+    $('quarter-radar-status').textContent = `${data.monitoring ? 'Background monitor active.' : 'Background monitor unavailable.'} ${state} ${freshness}${seeding}${warning}`;
   }
 
   async function refresh() {
