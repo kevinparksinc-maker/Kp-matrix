@@ -31,6 +31,7 @@
     <nav class="primary-nav" aria-label="Primary navigation">
       <a class="nav-ou-highlight" href="#over-under">Over/Under Hub</a>
       <a href="#gameday">Game Day</a>
+      <a href="#quarter-radar">Quarter Radar</a>
       <a href="#pregame-analysis">Pregame Analysis</a>
       <a href="#independent-matchup-intelligence">Independent AI</a>
       <a href="#simulation-lab">Simulation Lab</a>
@@ -189,6 +190,35 @@
       </section>
     </section>
 
+    <section id="quarter-radar" class="card quarter-radar-card" aria-labelledby="quarter-radar-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">NBA QUARTER RADAR</p>
+          <h2 id="quarter-radar-title">Unusually high and low scoring quarters</h2>
+          <p class="section-intro">Automatically monitors NBA games in the background and flags completed quarters that stand out against the recent league-wide scoring baseline. This is detection only, not a prediction or betting recommendation.</p>
+        </div>
+        <button id="quarter-radar-refresh" class="button secondary" type="button">Refresh flags</button>
+      </div>
+      <div id="quarter-radar-status" class="feed-state" role="status" aria-live="polite">Connecting to the background monitor…</div>
+      <div class="qr-summary">
+        <div class="qr-stat"><span>Live games monitored</span><strong id="qr-live-games">—</strong></div>
+        <div class="qr-stat"><span>High flags</span><strong id="qr-high-count">—</strong></div>
+        <div class="qr-stat"><span>Low flags</span><strong id="qr-low-count">—</strong></div>
+        <div class="qr-stat"><span>Games in baseline</span><strong id="qr-sample-games">—</strong></div>
+      </div>
+      <div class="qr-columns">
+        <section class="qr-list-panel" aria-labelledby="qr-high-title">
+          <div class="qr-list-heading"><h3 id="qr-high-title">HIGH QUARTERS</h3><span class="qr-direction high">HIGH</span></div>
+          <div id="qr-high-list" class="qr-list"><div class="directory-empty">Waiting for quarter data…</div></div>
+        </section>
+        <section class="qr-list-panel" aria-labelledby="qr-low-title">
+          <div class="qr-list-heading"><h3 id="qr-low-title">LOW QUARTERS</h3><span class="qr-direction low">LOW</span></div>
+          <div id="qr-low-list" class="qr-list"><div class="directory-empty">Waiting for quarter data…</div></div>
+        </section>
+      </div>
+      <p class="fine">Baseline uses completed NBA quarters from the prior 60 days, separated by quarter number. A flag requires at least 25 prior samples and a deviation of 1.5 standard deviations or more. Historical coverage grows as the monitor collects data; missing provider scores are never treated as zero.</p>
+    </section>
+
     <section id="live-intelligence" class="card intelligence-card" aria-labelledby="live-title">
       <div class="section-heading">
         <div>
@@ -343,6 +373,7 @@
   <script src="/ou-line-store.js"></script>
   <script src="/app.js" type="module"></script>
   <script src="/gameday.js"></script>
+  <script src="/quarter-radar.js"></script>
   <script src="/overunder.js" type="module"></script>
   <script src="/intelligence.js" type="module"></script>
   <script src="/independent-intelligence.js" type="module"></script>
