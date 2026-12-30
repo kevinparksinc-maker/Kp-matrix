@@ -48,9 +48,9 @@ test('live pattern flags compare observed consecutive scoring intervals', () => 
     sport: 'nba', homeScore: 40, awayScore: 38, elapsedMinutes: 10, regulationMinutes: 48,
     pregameHome: 110, pregameAway: 105,
     snapshots: [
-      { elapsedMinutes: 4, homeScore: 14, awayScore: 12 },
-      { elapsedMinutes: 7, homeScore: 24, awayScore: 21 },
-      { elapsedMinutes: 10, homeScore: 40, awayScore: 38 }
+      { elapsedMinutes: 2, homeScore: 8, awayScore: 7 },
+      { elapsedMinutes: 5, homeScore: 18, awayScore: 16 },
+      { elapsedMinutes: 8, homeScore: 34, awayScore: 32 }
     ]
   });
   assert.ok(result.signals.some(signal => signal.type === 'accelerating'));
