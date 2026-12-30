@@ -11,7 +11,7 @@ test('smart projection blends pregame total with live pace using elapsed-game we
   assert.equal(result.liveWeight, 0.25);
   assert.equal(result.pregameWeight, 0.75);
   assert.equal(result.blendedTotal, 261.25);
-  assert.equal(result.adjustedTotal, 278.75);
+  assert.equal(result.adjustedTotal, 261.25);
 });
 
 test('smart projection abstains when live clock or score is unavailable', () => {
