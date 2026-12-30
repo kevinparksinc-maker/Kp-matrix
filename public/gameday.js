@@ -748,6 +748,7 @@ function renderIntelligence(payload) {
       'Rolling 2-minute PPM: ' + JSON.stringify(rolling[2] || null) + '. Rolling 3-minute PPM: ' + JSON.stringify(rolling[3] || null) + '. Rolling 5-minute PPM: ' + JSON.stringify(rolling[5] || null) + '.',
       'PPM differential: ' + JSON.stringify(ppm.differential || null) + '. Deficit closure: ' + JSON.stringify(closure) + '. Scoring drought: ' + JSON.stringify(ppm.scoringDrought || null) + '.',
       'Simple pace projected final: ' + JSON.stringify(projected) + '. Selected total line: ' + String(activeLineValue ?? 'not set') + '. Observed snapshots: ' + String(payload.progression?.length || 0) + '.',
+      'Smart blended projection and late-game adjustment: ' + JSON.stringify(intel.smartProjection || null) + '. Explain the transparent weighting, margin heuristic, line movement evidence, and pattern flags; do not present heuristic adjustments as calibrated probabilities.',
       'Finish with a plain-language read, the strongest supporting evidence, the strongest counter-signal, and the key data limitation.'
     ].join('\n');
     const leagueId = game.sport === 'basketball' ? 'ncaa_m' : game.sport === 'wcb' ? 'ncaa_w' : game.sport;
