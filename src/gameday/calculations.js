@@ -1,3 +1,5 @@
+import { buildSmartLiveIntelligence } from './smart-live.js';
+
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const finite = x => typeof x === 'number' && Number.isFinite(x);
 const numeric = x => x !== null && x !== undefined && x !== '' && Number.isFinite(Number(x)) ? Number(x) : null;
@@ -187,6 +189,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
   const projectionDiffFromLine = activeLine !== null && currentTotal !== null && !overtime ? currentTotal - activeLine : null;
   const trend = scoringTrend(snapshots);
   const teamPpm = buildTeamPpmIntelligence({ homeScore: home, awayScore: away, elapsedMinutes: elapsed, remainingMinutes: remaining, snapshots });
+  const smartProjection = buildSmartLiveIntelligence({ sport: game?.sport, homeScore: home, awayScore: away, elapsedMinutes: elapsed, regulationMinutes: cfg?.minutes, pregameHome: targetHome, pregameAway: targetAway, sportsbookLine: activeLine, snapshots });
 
   return {
     status: game?.status || 'unknown', sport: game?.sport || null,
@@ -214,6 +217,7 @@ export function liveIntelligence({ game, pregame, snapshots = [], sportsbookLine
     },
     scoringTrend: trend,
     teamPpm,
+    smartProjection,
     snapshotCount: Array.isArray(snapshots) ? snapshots.length : 0,
     statisticallyAdjustedProjection: null,
     projectionType: complete ? 'completed_actual_score' : overtime ? 'regulation_pace_projection_unavailable_during_overtime' : 'simple_regulation_pace_extrapolation',
