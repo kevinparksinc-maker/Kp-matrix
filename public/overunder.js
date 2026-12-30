@@ -590,7 +590,6 @@ import { buildGameRateLadder } from './game-rate-ladder.js';
       }
       const adjusted = blended !== null ? blended + marginAdjustment : null;
       lines.push(`<strong>Smart projection:</strong> ${pregameTotal !== null && liveWeight !== null ? `pregame ${f1(pregameTotal)} × ${f1((1 - liveWeight) * 100)}% + live pace ${f1(ou.paceProjection)} × ${f1(liveWeight * 100)}%` : 'No usable locked pregame total; using raw live pace'} = <b>${f1(blended)}</b>. ${marginContext}: <b>${marginAdjustment > 0 ? '+' : ''}${f1(marginAdjustment)} pts</b>; adjusted total <b>${f1(adjusted)}</b>.`);
-    }
       lines.push(`<strong>Current pace split:</strong> ${esc(awayName)} <b>${ou.away} pts</b> (${f2(ou.awayPPM)}/m, proj ${f1(ou.projectedAway)}) · ${esc(homeName)} <b>${ou.home} pts</b> (${f2(ou.homePPM)}/m, proj ${f1(ou.projectedHome)}) · Combined <b>${ou.combined} pts</b> at <b>${f2(ou.currentPPM)} pts/min</b>.`);
     }
     if (ou.activeLine !== null && ou.pointsNeeded !== null && ou.remaining !== null && ou.remaining > 0) {
