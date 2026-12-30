@@ -63,7 +63,7 @@ export function buildSmartLiveIntelligence({
   if (rows.length >= 3) {
     const a = rows.at(-3), b = rows.at(-2), c = rows.at(-1);
     const firstSpan = b.time - a.time, secondSpan = c.time - b.time;
-    if (firstSpan > 0 && secondSpan > 0 && [a, b, c].every(row => row.home !== null && row.away !== null)) {
+    if (firstSpan >= 2 && secondSpan >= 2 && [a, b, c].every(row => row.home !== null && row.away !== null)) {
       const firstRate = ((b.home ?? 0) + (b.away ?? 0) - (a.home ?? 0) - (a.away ?? 0)) / firstSpan;
       const secondRate = ((c.home ?? 0) + (c.away ?? 0) - (b.home ?? 0) - (b.away ?? 0)) / secondSpan;
       const delta = secondRate - firstRate;
@@ -71,12 +71,12 @@ export function buildSmartLiveIntelligence({
       else if (delta <= -0.75) signals.push({ type: 'cooling', severity: 'warning', label: 'Scoring pace cooling', detail: 'The latest observed interval is slower than the prior interval.' });
     }
   } else {
-    signals.push({ type: 'insufficient_snapshots', severity: 'neutral', label: 'Pattern history building', detail: 'At least three timestamped snapshots are needed to compare consecutive scoring intervals.' });
+    signals.push({ type: 'insufficient_snapshots', severity: 'neutral', label: 'Pattern history building', detail: 'At least three timestamped snapshots with two-minute spacing are needed to compare consecutive scoring intervals.' });
   }
   if (rows.length >= 2) {
     const previous = rows.at(-2), latest = rows.at(-1);
     const span = latest.time - previous.time;
-    if (span > 0 && latest.home !== null && latest.away !== null && previous.home !== null && previous.away !== null) {
+    if (span >= 2 && latest.home !== null && latest.away !== null && previous.home !== null && previous.away !== null) {
       const rate = ((latest.home - previous.home) + (latest.away - previous.away)) / span;
       if (rate >= 4) signals.push({ type: 'hot_run', severity: 'positive', label: 'High-scoring interval', detail: 'Observed combined scoring rate in the latest snapshot interval is elevated.' });
       else if (rate <= 1.5) signals.push({ type: 'scoring_drought', severity: 'warning', label: 'Scoring drought', detail: 'Observed combined scoring rate in the latest snapshot interval is low.' });
