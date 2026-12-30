@@ -128,10 +128,10 @@ export async function getGameDetail(sport, gameId) {
   const history = snapshots.map(item => {
     const snapGame = item.game || item.payload?.game;
     const home = snapGame?.homeTeam?.score, away = snapGame?.awayTeam?.score;
-    return snapGame ? { elapsedMinutes: elapsedRegulationMinutes(snapGame), homeScore: home !== null && home !== undefined ? Number(home) : null, awayScore: away !== null && away !== undefined ? Number(away) : null, combinedScore: home !== null && home !== undefined && away !== null && away !== undefined ? Number(home) + Number(away) : null, capturedAt: item.capturedAt } : null;
+    return snapGame ? { elapsedMinutes: elapsedRegulationMinutes(snapGame), homeScore: home !== null && home !== undefined ? Number(home) : null, awayScore: away !== null && away !== undefined ? Number(away) : null, combinedScore: home !== null && home !== undefined && away !== null && away !== undefined ? Number(home) + Number(away) : null, line: item.liveIntelligence?.sportsbookLine ?? item.payload?.liveIntelligence?.sportsbookLine ?? snapGame?.odds?.overUnder ?? null, capturedAt: item.capturedAt } : null;
   }).filter(item => item && Number.isFinite(item.elapsedMinutes) && Number.isFinite(item.combinedScore));
   const pregame = await predictionForGame('SportsDataIO', gameId);
-  const intelligence = liveIntelligence({ game, pregame, snapshots: history });
+  const intelligence = liveIntelligence({ game, pregame, snapshots: history, sportsbookLine: game.odds?.overUnder ?? null });
   return { available: true, provider: detail.provider, sport, game, pregamePrediction: pregame, boxScore: detail.boxScore,
     boxScoreUnavailable: detail.boxScoreUnavailable, playByPlay: detail.playByPlay, playByPlayUnavailable: detail.playByPlayUnavailable,
     retrievedAt: detail.retrievedAt, intelligence, snapshots, progression: history };
