@@ -565,6 +565,32 @@ import { buildGameRateLadder } from './game-rate-ladder.js';
 
     // Live game breakdown
     if (ou.combined !== null && ou.currentPPM !== null) {
+      const pregameHome = num(game?.pregamePrediction?.homeScore);
+      const pregameAway = num(game?.pregamePrediction?.awayScore);
+      const pregameTotal = pregameHome !== null && pregameAway !== null ? pregameHome + pregameAway : null;
+      const liveWeight = ou.elapsed !== null && ou.reg > 0 ? Math.max(0, Math.min(1, ou.elapsed / ou.reg)) : null;
+      const blended = pregameTotal !== null && liveWeight !== null
+        ? pregameTotal * (1 - liveWeight) + ou.paceProjection * liveWeight
+        : ou.paceProjection;
+      const scoreMargin = Math.abs(ou.home - ou.away);
+      let marginAdjustment = 0;
+      let marginContext = 'No late-game margin adjustment';
+      if (ou.remaining !== null && ou.remaining <= 3 && scoreMargin <= 3) {
+        marginAdjustment = 0.75;
+        marginContext = 'Close-game foul-risk scenario';
+      } else if (ou.remaining !== null && ou.remaining <= 3 && scoreMargin <= 7) {
+        marginAdjustment = 0.4;
+        marginContext = 'Close-game foul-risk scenario';
+      } else if (ou.remaining !== null && ou.remaining <= 5 && scoreMargin >= 18) {
+        marginAdjustment = -0.75;
+        marginContext = 'Blowout slowdown scenario';
+      } else if (ou.remaining !== null && ou.remaining <= 3 && scoreMargin >= 12) {
+        marginAdjustment = -0.4;
+        marginContext = 'Blowout slowdown scenario';
+      }
+      const adjusted = blended !== null ? blended + marginAdjustment : null;
+      lines.push(`<strong>Smart projection:</strong> ${pregameTotal !== null ? `pregame ${f1(pregameTotal)} × ${f1((1 - liveWeight) * 100)}% + live pace ${f1(ou.paceProjection)} × ${f1(liveWeight * 100)}%` : 'No locked pregame total; using raw live pace'} = <b>${f1(blended)}</b>. ${marginContext}: <b>${marginAdjustment > 0 ? '+' : ''}${f1(marginAdjustment)} pts</b>; adjusted total <b>${f1(adjusted)}</b>.`);
+    }
       lines.push(`<strong>Current pace split:</strong> ${esc(awayName)} <b>${ou.away} pts</b> (${f2(ou.awayPPM)}/m, proj ${f1(ou.projectedAway)}) · ${esc(homeName)} <b>${ou.home} pts</b> (${f2(ou.homePPM)}/m, proj ${f1(ou.projectedHome)}) · Combined <b>${ou.combined} pts</b> at <b>${f2(ou.currentPPM)} pts/min</b>.`);
     }
     if (ou.activeLine !== null && ou.pointsNeeded !== null && ou.remaining !== null && ou.remaining > 0) {
