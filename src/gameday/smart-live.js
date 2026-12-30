@@ -49,7 +49,8 @@ export function buildSmartLiveIntelligence({
   const rows = (Array.isArray(snapshots) ? snapshots : []).map(row => {
     const intel = row?.payload?.liveIntelligence || row?.liveIntelligence || {};
     const game = row?.payload?.game || row?.game || {};
-    const line = finite(intel.sportsbookLine) ? Number(intel.sportsbookLine)
+    const line = finite(row?.line) ? Number(row.line)
+      : finite(intel.sportsbookLine) ? Number(intel.sportsbookLine)
       : finite(game?.odds?.overUnder) ? Number(game.odds.overUnder) : null;
     const time = finite(row?.elapsedMinutes) ? Number(row.elapsedMinutes)
       : finite(row?.observedElapsedMinutes) ? Number(row.observedElapsedMinutes)
