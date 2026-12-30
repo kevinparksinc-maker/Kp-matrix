@@ -63,7 +63,7 @@ export function buildSmartLiveIntelligence({
   if (rows.length >= 3) {
     const a = rows.at(-3), b = rows.at(-2), c = rows.at(-1);
     const firstSpan = b.time - a.time, secondSpan = c.time - b.time;
-    if (firstSpan > 0 && secondSpan > 0) {
+    if (firstSpan > 0 && secondSpan > 0 && [a, b, c].every(row => row.home !== null && row.away !== null)) {
       const firstRate = ((b.home ?? 0) + (b.away ?? 0) - (a.home ?? 0) - (a.away ?? 0)) / firstSpan;
       const secondRate = ((c.home ?? 0) + (c.away ?? 0) - (b.home ?? 0) - (b.away ?? 0)) / secondSpan;
       const delta = secondRate - firstRate;
